@@ -8,23 +8,23 @@
     "com.google.auto.value:auto-value": 1146221104,
     "com.google.auto.value:auto-value-annotations": -1101276935,
     "com.google.code.findbugs:jsr305": 495355163,
-    "com.google.code.gson:gson": 2063056812,
-    "com.google.errorprone:error_prone_annotations": 911823543,
+    "com.google.code.gson:gson": 266105453,
+    "com.google.errorprone:error_prone_annotations": -885127816,
     "com.google.guava:failureaccess": 1582410452,
-    "com.google.guava:guava": 1659141954,
+    "com.google.guava:guava": -773677819,
     "com.google.j2objc:j2objc-annotations": 2003271689,
     "com.google.re2j:re2j": 1525409503,
     "com.google.s2a.proto.v2:s2a-proto": 898932763,
     "com.google.truth:truth": 1696781452,
-    "com.googlecode.owasp-java-html-sanitizer:owasp-java-html-sanitizer": 868188619,
+    "com.googlecode.owasp-java-html-sanitizer:owasp-java-html-sanitizer": 2113571533,
     "com.squareup.okhttp:okhttp": -1467174407,
     "com.squareup.okio:okio": 795722926,
     "commons-codec:commons-codec": 1352059378,
     "commons-io:commons-io": 1305681826,
     "commons-validator:commons-validator": -349173223,
-    "dev.cel:common": -1788353211,
-    "dev.cel:protobuf": -1889190299,
-    "dev.cel:runtime": 482529582,
+    "dev.cel:common": 720165830,
+    "dev.cel:protobuf": 619328742,
+    "dev.cel:runtime": -1303918673,
     "io.netty:netty-buffer": -1139126215,
     "io.netty:netty-codec-base": -1584723167,
     "io.netty:netty-codec-http": 314283608,
@@ -45,39 +45,39 @@
     "io.undertow:undertow-core": -1393993686,
     "junit:junit": -744267592,
     "org.apache.commons:commons-text": -1886494041,
-    "org.apache.tomcat.embed:tomcat-embed-core": -15973310,
-    "org.apache.tomcat.embed:tomcat-embed-jasper": -1535050716,
+    "org.apache.tomcat.embed:tomcat-embed-core": 664085060,
+    "org.apache.tomcat.embed:tomcat-embed-jasper": -854992346,
     "org.checkerframework:checker-qual": -819031361,
-    "org.codehaus.mojo:animal-sniffer-annotations": 852823480,
+    "org.codehaus.mojo:animal-sniffer-annotations": -954630983,
     "org.mariadb.jdbc:mariadb-java-client": 1375792560,
     "org.mockito:mockito-core": -1925148636,
     "org.webjars:bootstrap": 1446595556,
-    "org.webjars:jquery": 1753563134,
+    "org.webjars:jquery": -43388225,
     "org.wildfly.common:wildfly-common": 141048962,
     "repositories": -1949687017
   },
   "__RESOLVED_ARTIFACTS_HASH": {
     "com.google.android:annotations": 2096496032,
-    "com.google.api.grpc:proto-google-common-protos": 1051373054,
-    "com.google.api:api-common": 2119626727,
+    "com.google.api.grpc:proto-google-common-protos": -1437009964,
+    "com.google.api:api-common": -1412580442,
     "com.google.auth:google-auth-library-credentials": -973011274,
-    "com.google.auth:google-auth-library-oauth2-http": 1379349035,
+    "com.google.auth:google-auth-library-oauth2-http": -133369956,
     "com.google.auto.value:auto-value": 1110951021,
-    "com.google.auto.value:auto-value-annotations": 641018093,
+    "com.google.auto.value:auto-value-annotations": 641752776,
     "com.google.code.findbugs:jsr305": 870839855,
-    "com.google.code.gson:gson": -1663769307,
-    "com.google.errorprone:error_prone_annotations": 652227016,
+    "com.google.code.gson:gson": 2019875040,
+    "com.google.errorprone:error_prone_annotations": 295418660,
     "com.google.guava:failureaccess": 1715931538,
-    "com.google.guava:guava": 448198837,
+    "com.google.guava:guava": -221578555,
     "com.google.guava:listenablefuture": 1079558157,
-    "com.google.http-client:google-http-client": 575824883,
-    "com.google.http-client:google-http-client-gson": -1013045550,
+    "com.google.http-client:google-http-client": 1186488756,
+    "com.google.http-client:google-http-client-gson": -1194320115,
     "com.google.j2objc:j2objc-annotations": -1008747351,
-    "com.google.protobuf:protobuf-java": -384462041,
+    "com.google.protobuf:protobuf-java": -1812001120,
     "com.google.re2j:re2j": -1688126233,
-    "com.google.s2a.proto.v2:s2a-proto": -1425064913,
-    "com.google.truth:truth": 734708584,
-    "com.googlecode.owasp-java-html-sanitizer:owasp-java-html-sanitizer": 430527672,
+    "com.google.s2a.proto.v2:s2a-proto": 186599116,
+    "com.google.truth:truth": -1291151941,
+    "com.googlecode.owasp-java-html-sanitizer:owasp-java-html-sanitizer": -1136744544,
     "com.squareup.okhttp:okhttp": 487177086,
     "com.squareup.okio:okio": -491168257,
     "commons-beanutils:commons-beanutils": 214854525,
@@ -87,14 +87,14 @@
     "commons-io:commons-io": 1072619124,
     "commons-logging:commons-logging": -2039356713,
     "commons-validator:commons-validator": -232767760,
-    "dev.cel:common": 1277975104,
-    "dev.cel:protobuf": 1973316775,
-    "dev.cel:runtime": 107895132,
-    "io.grpc:grpc-api": 1529019574,
-    "io.grpc:grpc-context": 1005575149,
-    "io.grpc:grpc-protobuf": 899946372,
-    "io.grpc:grpc-protobuf-lite": -315380237,
-    "io.grpc:grpc-stub": 1684362179,
+    "dev.cel:common": 344695577,
+    "dev.cel:protobuf": 806907573,
+    "dev.cel:runtime": -652549094,
+    "io.grpc:grpc-api": 956122723,
+    "io.grpc:grpc-context": 645963385,
+    "io.grpc:grpc-protobuf": 320361502,
+    "io.grpc:grpc-protobuf-lite": -156599694,
+    "io.grpc:grpc-stub": 481642581,
     "io.netty:netty-buffer": -294787265,
     "io.netty:netty-codec-base": -709159638,
     "io.netty:netty-codec-compression": 384728959,
@@ -116,9 +116,9 @@
     "io.netty:netty-transport-classes-epoll": -1672653300,
     "io.netty:netty-transport-native-epoll:jar:linux-x86_64": -2015632271,
     "io.netty:netty-transport-native-unix-common": 451886035,
-    "io.opencensus:opencensus-api": 279403283,
-    "io.opencensus:opencensus-contrib-grpc-metrics": -168758619,
-    "io.opencensus:opencensus-contrib-http-util": 1337962727,
+    "io.opencensus:opencensus-api": -1496711227,
+    "io.opencensus:opencensus-contrib-grpc-metrics": -1545913675,
+    "io.opencensus:opencensus-contrib-http-util": -1513505485,
     "io.perfmark:perfmark-api": -1795841558,
     "io.smallrye.common:smallrye-common-annotation": -1787586278,
     "io.smallrye.common:smallrye-common-constraint": 222728017,
@@ -137,12 +137,12 @@
     "org.apache.commons:commons-text": 869132518,
     "org.apache.httpcomponents:httpclient": 1135120627,
     "org.apache.httpcomponents:httpcore": 67453319,
-    "org.apache.tomcat.embed:tomcat-embed-core": 335456611,
-    "org.apache.tomcat.embed:tomcat-embed-el": 1034701215,
-    "org.apache.tomcat.embed:tomcat-embed-jasper": -1862739437,
-    "org.apache.tomcat:tomcat-annotations-api": 1994216500,
+    "org.apache.tomcat.embed:tomcat-embed-core": 916687143,
+    "org.apache.tomcat.embed:tomcat-embed-el": 1105927721,
+    "org.apache.tomcat.embed:tomcat-embed-jasper": -389232730,
+    "org.apache.tomcat:tomcat-annotations-api": 956879606,
     "org.checkerframework:checker-qual": 1860567376,
-    "org.codehaus.mojo:animal-sniffer-annotations": 534312981,
+    "org.codehaus.mojo:animal-sniffer-annotations": 923208762,
     "org.eclipse.jdt:ecj": 1691839129,
     "org.hamcrest:hamcrest-core": 649657847,
     "org.jboss.logging:jboss-logging": -509243987,
@@ -152,19 +152,21 @@
     "org.jetbrains.kotlin:kotlin-stdlib": 1521647863,
     "org.jetbrains.kotlin:kotlin-stdlib-common": 1443260454,
     "org.jetbrains:annotations": 554168982,
-    "org.jspecify:jspecify": 117231129,
+    "org.jspecify:jspecify": -109882726,
     "org.mariadb.jdbc:mariadb-java-client": 1013265298,
     "org.mockito:mockito-core": 2132958898,
     "org.objenesis:objenesis": 1475140909,
     "org.ow2.asm:asm": 611381606,
-    "org.threeten:threeten-extra": 322422590,
+    "org.threeten:threeten-extra": 803954137,
     "org.webjars:bootstrap": -3146076,
-    "org.webjars:jquery": 59236587,
+    "org.webjars:jquery": 419460803,
     "org.wildfly.client:wildfly-client-config": 2136189668,
     "org.wildfly.common:wildfly-common": 1880632105
   },
   "conflict_resolution": {
+    "com.google.auto.value:auto-value-annotations:1.11.0": "com.google.auto.value:auto-value-annotations:1.11.1",
     "com.google.guava:failureaccess:1.0.1": "com.google.guava:failureaccess:1.0.3",
+    "com.google.guava:guava:33.7.2-android": "com.google.guava:guava:33.7.2-jre",
     "com.google.j2objc:j2objc-annotations:2.8": "com.google.j2objc:j2objc-annotations:3.1",
     "io.opencensus:opencensus-api:0.31.0": "io.opencensus:opencensus-api:0.31.1"
   },
@@ -207,9 +209,9 @@
     },
     "com.google.auto.value:auto-value-annotations": {
       "shasums": {
-        "jar": "5a055ce4255333b3346e1a8703da5bf8ff049532286fdcd31712d624abe111dd"
+        "jar": "6c61a11420a5cddf3313888e9d335d5eedfbeb9a8da26591470fbfe61f5bf859"
       },
-      "version": "1.11.0"
+      "version": "1.11.1"
     },
     "com.google.code.findbugs:jsr305": {
       "shasums": {
@@ -219,15 +221,15 @@
     },
     "com.google.code.gson:gson": {
       "shasums": {
-        "jar": "2cbd119bf1961c28788310963dc80ba65f58cdeec1dd139c8bdb1240faa2c36f"
+        "jar": "96d3dd843dc2911de01cdabcd50064cb9e860353102a0a78c96fd833d396fc7d"
       },
-      "version": "2.14.0"
+      "version": "2.15.0"
     },
     "com.google.errorprone:error_prone_annotations": {
       "shasums": {
-        "jar": "4667724877f1d37a689202da191e23efa7657c62eef93ccdac406eccfe5cdd0a"
+        "jar": "51a6d8348c7e307e47183859c07597dc8a2899c5d1b6f18a471bccaa3203d5cf"
       },
-      "version": "2.50.0"
+      "version": "2.51.0"
     },
     "com.google.guava:failureaccess": {
       "shasums": {
@@ -237,9 +239,9 @@
     },
     "com.google.guava:guava": {
       "shasums": {
-        "jar": "9532ca9ba8aceb4cd2067171f981c799988b7f5844e3e274811a3bb757034bc4"
+        "jar": "b530942257fb935f8b2cfaa5f8eb5bd59c555fd8e8d01b8ce98912e077ea606c"
       },
-      "version": "33.6.0-android"
+      "version": "33.7.2-jre"
     },
     "com.google.guava:listenablefuture": {
       "shasums": {
@@ -267,9 +269,9 @@
     },
     "com.google.protobuf:protobuf-java": {
       "shasums": {
-        "jar": "cb9e00d6e3d4b1305f3fdc147490ce347bfe8c05dc821a433b23b2ff28749bb1"
+        "jar": "0773e72eaf375e1285df330575bfec5bda5da674d544d0e142a17f89c8f754da"
       },
-      "version": "4.33.5"
+      "version": "4.36.2"
     },
     "com.google.re2j:re2j": {
       "shasums": {
@@ -291,9 +293,9 @@
     },
     "com.googlecode.owasp-java-html-sanitizer:owasp-java-html-sanitizer": {
       "shasums": {
-        "jar": "f864d07bf08cfff536954f9fce4d175f0fb76f63cc373d961f660a8790fe9795"
+        "jar": "1de1e1ff5848cc11474035be9884ed18558f626e10d169d9362b2826f6e03aeb"
       },
-      "version": "20261031.1"
+      "version": "20261110.1"
     },
     "com.squareup.okhttp:okhttp": {
       "shasums": {
@@ -351,21 +353,21 @@
     },
     "dev.cel:common": {
       "shasums": {
-        "jar": "302a5a074b16d7165bf3a7842beb985fafc563c69ce451791b008b1554ed695b"
+        "jar": "43dd007a5174a60a826def082bee7f46691f97ccbcbee63e70dd50af166f2e81"
       },
-      "version": "0.13.1"
+      "version": "0.15.0"
     },
     "dev.cel:protobuf": {
       "shasums": {
-        "jar": "d343b22e4d1507c636fca5d61c8272f2394a3fd0c1e1729568a8f575a9002143"
+        "jar": "dd62912176992714f8ed749891e524115ec3af8743e273c24c4359b90b981724"
       },
-      "version": "0.13.1"
+      "version": "0.15.0"
     },
     "dev.cel:runtime": {
       "shasums": {
-        "jar": "1d09ae1d0cb0126934c08d6856b3a2c38adf15f2abd58798e8b9c76a8fc24e5f"
+        "jar": "ae9d08ecab41a57f223c008ee5e6aa47a2cd5a094aa1b4c29c051f6536ab7035"
       },
-      "version": "0.13.1"
+      "version": "0.15.0"
     },
     "io.grpc:grpc-api": {
       "shasums": {
@@ -626,27 +628,27 @@
     },
     "org.apache.tomcat.embed:tomcat-embed-core": {
       "shasums": {
-        "jar": "b71785ff101c0df501064b3e3b8c4a02e4f9cc3047a7fa686c41fc4edc2f0cb4"
+        "jar": "45302cad046c8b8c51ba80b34f2a01d1c75a66792587c3ac5e8fda9ff8abf837"
       },
-      "version": "11.0.27"
+      "version": "11.0.29"
     },
     "org.apache.tomcat.embed:tomcat-embed-el": {
       "shasums": {
-        "jar": "206d6c6b1b6ce67b1c9af9ed0f6f43b4dbbc26164dd47bb49b9aad1583191f33"
+        "jar": "7d0dcc2b9720333e459209426fb23f135d63dbfc3afc8918801b70549503ee3c"
       },
-      "version": "11.0.27"
+      "version": "11.0.29"
     },
     "org.apache.tomcat.embed:tomcat-embed-jasper": {
       "shasums": {
-        "jar": "8b384869c53baecd0da74e13e56c0f7faf45355fc1a04263c8b582a533765f3f"
+        "jar": "230b98b0f56fcebc8e4a848a47beb1bb7e0c296d4c56ef3d1aa9fced9018d7e6"
       },
-      "version": "11.0.27"
+      "version": "11.0.29"
     },
     "org.apache.tomcat:tomcat-annotations-api": {
       "shasums": {
-        "jar": "34e004c54a23b8486a8f0c1541a31594afab12f85fbc84243a3271c4ce1b420b"
+        "jar": "9271ec566115f35ef84649f31f45704e1e7b4b94da74a59d0780d1faa4668379"
       },
-      "version": "11.0.27"
+      "version": "11.0.29"
     },
     "org.checkerframework:checker-qual": {
       "shasums": {
@@ -656,9 +658,9 @@
     },
     "org.codehaus.mojo:animal-sniffer-annotations": {
       "shasums": {
-        "jar": "cfd7e51a828fe6b98bc0dbb99e34900c9e9012322cb9ddd57fd8dd0b02da5e27"
+        "jar": "9f13635596a6f8bd12f5557c3c88e0bb4ab15c314ed1c816f9172dae5897f917"
       },
-      "version": "1.27"
+      "version": "1.28"
     },
     "org.eclipse.jdt:ecj": {
       "shasums": {
@@ -716,9 +718,9 @@
     },
     "org.jspecify:jspecify": {
       "shasums": {
-        "jar": "1fad6e6be7557781e4d33729d49ae1cdc8fdda6fe477bb0cc68ce351eafdfbab"
+        "jar": "070d75f261fe4c5b8202508366715f7f2d4660f88c8ef7e6d3575e48c9683b66"
       },
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     "org.mariadb.jdbc:mariadb-java-client": {
       "shasums": {
@@ -746,9 +748,9 @@
     },
     "org.threeten:threeten-extra": {
       "shasums": {
-        "jar": "51e4d21edc4e9447f7760c050e0baee75d7d973f387ba605a17abdc4d24fd6d8"
+        "jar": "af10f12e7a1afc93a1fae5c5c6977c19b13aa7df54353555ae0b9ca89fa19629"
       },
-      "version": "1.8.0"
+      "version": "1.11.0"
     },
     "org.webjars:bootstrap": {
       "shasums": {
@@ -758,9 +760,9 @@
     },
     "org.webjars:jquery": {
       "shasums": {
-        "jar": "c53b0df333b525b93eba20af910e4ecc3a2f1690736b651fb3ebec479c1b08c2"
+        "jar": "d093f3887382a9e95c411069c0e9ffa02cb1bd582f54dd758f8f7cafb270a4bd"
       },
-      "version": "4.0.0"
+      "version": "4.1.0"
     },
     "org.wildfly.client:wildfly-client-config": {
       "shasums": {
@@ -1351,6 +1353,7 @@
       "dev.cel.common",
       "dev.cel.common.annotations",
       "dev.cel.common.ast",
+      "dev.cel.common.exceptions",
       "dev.cel.common.internal",
       "dev.cel.common.types",
       "dev.cel.common.values"
@@ -1363,6 +1366,7 @@
     ],
     "dev.cel:runtime": [
       "dev.cel.common",
+      "dev.cel.common.ast",
       "dev.cel.common.exceptions",
       "dev.cel.common.internal",
       "dev.cel.common.types",

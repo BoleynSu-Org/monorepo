@@ -26,17 +26,17 @@ bazel_dep(
 
 bazel_dep(
     name = 'rules_shell',
-    version = '0.8.0',
+    version = '0.10.0',
 )
 
 bazel_dep(
     name = 'bazel_lib',
-    version = '3.7.2',
+    version = '3.8.1',
 )
 
 bazel_dep(
     name = 'jq.bzl',
-    version = '0.7.2',
+    version = '0.8.0',
 )
 
 bazel_dep(
@@ -92,8 +92,6 @@ use_repo(
 )
 
 register_toolchains(
-    '@copy_directory_toolchains//:all',
-    '@copy_to_directory_toolchains//:all',
     '@jq_toolchains//:all',
     '@yq_toolchains//:all',
     '@coreutils_toolchains//:all',

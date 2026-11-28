@@ -1,0 +1,5 @@
+{
+  "url": "https://github.com/bazelbuild/rules_shell/releases/download/v0.10.0/rules_shell-v0.10.0.tar.gz",
+  "integrity": "sha256-Eu34wT1GxECKhg2k/RCbWOVvaM0et1d0YpH4np6mwXw=",
+  "strip_prefix": "rules_shell-0.10.0"
+}
