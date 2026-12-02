@@ -7,7 +7,7 @@ module(
 
 bazel_dep(
     name = 'apple_support',
-    version = '2.12.0',
+    version = '2.13.0',
     repo_name = 'build_bazel_apple_support',
 )
 
@@ -33,7 +33,7 @@ bazel_dep(
 
 bazel_dep(
     name = 'bazel_features',
-    version = '1.54.1',
+    version = '1.56.0',
     repo_name = 'proto_bazel_features',
 )
 

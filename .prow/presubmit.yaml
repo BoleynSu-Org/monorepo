@@ -12,7 +12,7 @@ presubmits:
       use-buildbuddy.k3s.cuhk.servers.boleyn.su: "true"
     spec:
       containers:
-        - image: quay.io/boleynsu/ci-runner@sha256:44b7ec4bf55df49cb0580b335d668e4d44ebb1c953f2cd8684c42846570bf263
+        - image: quay.io/boleynsu/ci-runner@sha256:f822cd58192b14c10881b2ab35326a51f814ec4d0bb9b7163ba34ed57687b594
           command:
             - bazel
             - test
@@ -44,7 +44,7 @@ presubmits:
       use-buildbuddy.k3s.cuhk.servers.boleyn.su: "true"
     spec:
       containers:
-        - image: quay.io/boleynsu/ci-runner@sha256:44b7ec4bf55df49cb0580b335d668e4d44ebb1c953f2cd8684c42846570bf263
+        - image: quay.io/boleynsu/ci-runner@sha256:f822cd58192b14c10881b2ab35326a51f814ec4d0bb9b7163ba34ed57687b594
           command:
             - bazel
             - run

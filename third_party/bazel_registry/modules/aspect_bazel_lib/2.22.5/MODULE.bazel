@@ -1,12 +1,12 @@
 module(
     name = 'aspect_bazel_lib',
-    bazel_compatibility = ['>=6.5.0'],
     version = '2.22.5',
+    bazel_compatibility = ['>=6.5.0'],
 )
 
 bazel_dep(
     name = 'bazel_features',
-    version = '1.54.1',
+    version = '1.56.0',
 )
 
 bazel_dep(
