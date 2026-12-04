@@ -197,11 +197,11 @@ bazel_deps:
   module_version: 23.1.4.43.20261021.41132.20261021.103208
 - name: bazel_features
   type: http_archive
-  version: v1.56.0
-  sha256: 0788cf12ae161091e328a9b2920b96d20b0116749ceb7e2ba2dd983be7a6c90a
-  strip_prefix: bazel_features-1.56.0
-  url: https://github.com/bazel-contrib/bazel_features/releases/download/v1.56.0/bazel_features-v1.56.0.tar.gz
-  updated_on: '2026-12-02'
+  version: v1.57.0
+  sha256: 6791dbf85c0a8edf5be06d74bdf5161470dc91a802f4734cbf84d7d335cb3d9e
+  strip_prefix: bazel_features-1.57.0
+  url: https://github.com/bazel-contrib/bazel_features/releases/download/v1.57.0/bazel_features-v1.57.0.tar.gz
+  updated_on: '2026-12-04'
   override_updater:
   - type: deps_updater
     name: bazel_deps
@@ -216,7 +216,7 @@ bazel_deps:
     extra_args:
     - name: fields
       value: [sha256, strip_prefix]
-  module_version: 1.56.0
+  module_version: 1.57.0
 - name: com_google_protobuf
   module_name: protobuf
   type: http_archive
@@ -381,12 +381,12 @@ bazel_deps:
   module_version: 10.1.0
 - name: rules_android
   type: http_archive
-  version: v0.8.1
-  sha256: d8c52d2aba8f3c2f0b8f8e8463b05ca953f9e7ed8933cf3065e84e8a8679462a
-  strip_prefix: rules_android-0.8.1
-  url: https://github.com/bazelbuild/rules_android/archive/refs/tags/v0.8.1.tar.gz
-  updated_on: '2026-11-28'
-  module_version: 0.8.1
+  version: v0.8.2
+  sha256: 542af8338228d4b32e0829a5e7bb16c904227e8177b3972ca2ee35e28bcb9799
+  strip_prefix: rules_android-0.8.2
+  url: https://github.com/bazelbuild/rules_android/archive/refs/tags/v0.8.2.tar.gz
+  updated_on: '2026-12-04'
+  module_version: 0.8.2
 - name: rules_robolectric
   type: http_archive
   version: '4.18.1'
@@ -524,12 +524,12 @@ bazel_deps:
       value: [sha256, strip_prefix]
 - name: tar.bzl
   type: http_archive
-  version: v0.10.9
-  sha256: 8a3b78120510962fc74b577aaaf52412537cfbc25c88a596a375bd409e66b98a
-  strip_prefix: tar.bzl-0.10.9
-  url: https://github.com/bazel-contrib/tar.bzl/releases/download/v0.10.9/tar.bzl-v0.10.9.tar.gz
-  updated_on: '2026-09-16'
-  module_version: 0.10.9
+  version: v0.10.10
+  sha256: db6ee1e839134f3db4df6f4c0b35b3141c7335df3b797b6e78559083fcc2f1c2
+  strip_prefix: tar.bzl-0.10.10
+  url: https://github.com/bazel-contrib/tar.bzl/releases/download/v0.10.10/tar.bzl-v0.10.10.tar.gz
+  updated_on: '2026-12-04'
+  module_version: 0.10.10
   override_updater:
   - type: deps_updater
     name: bazel_deps
@@ -546,11 +546,11 @@ bazel_deps:
       value: [sha256, strip_prefix]
 - name: bazel_lib
   type: http_archive
-  version: v3.8.1
-  sha256: 10599b11061eb630c81c7c3f4662f98bc70504cf9e0b4b97c948dea092919135
-  strip_prefix: bazel-lib-3.8.1
-  url: https://github.com/bazel-contrib/bazel-lib/releases/download/v3.8.1/bazel-lib-v3.8.1.tar.gz
-  updated_on: '2026-11-28'
+  version: v3.9.0
+  sha256: c7a13f6c76d0615aa743610227cdca3575eeaaa1949a03cf54b40fbaf18cd8a3
+  strip_prefix: bazel-lib-3.9.0
+  url: https://github.com/bazel-contrib/bazel-lib/releases/download/v3.9.0/bazel-lib-v3.9.0.tar.gz
+  updated_on: '2026-12-04'
   override_updater:
   - type: deps_updater
     name: bazel_deps
@@ -565,7 +565,7 @@ bazel_deps:
     extra_args:
     - name: fields
       value: [sha256, strip_prefix]
-  module_version: 3.8.1
+  module_version: 3.9.0
 - name: package_metadata
   type: http_archive
   version: v0.0.10
@@ -719,8 +719,8 @@ container_deps:
   registry: index.docker.io
   repository: library/mariadb
   tag: 11.8.10
-  digest: sha256:73c35e8483b56390cc98f8d6d9840244bd03c929aea7109490641b9389a18088
-  updated_on: '2026-11-28'
+  digest: sha256:f9c8e1499321d4fef75cd16828bfa6e64a108710ab50c27a27e27812f22afc24
+  updated_on: '2026-12-04'
   platforms:
   - linux/amd64
   - linux/arm64/v8

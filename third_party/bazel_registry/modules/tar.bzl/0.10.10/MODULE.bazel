@@ -1,16 +1,16 @@
 module(
     name = 'tar.bzl',
-    version = '0.10.9',
+    version = '0.10.10',
 )
 
 bazel_dep(
     name = 'bazel_features',
-    version = '1.56.0',
+    version = '1.57.0',
 )
 
 bazel_dep(
     name = 'bazel_lib',
-    version = '3.8.1',
+    version = '3.9.0',
 )
 
 bazel_dep(

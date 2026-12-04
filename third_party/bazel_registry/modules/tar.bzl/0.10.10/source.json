@@ -1,0 +1,5 @@
+{
+  "url": "https://github.com/bazel-contrib/tar.bzl/releases/download/v0.10.10/tar.bzl-v0.10.10.tar.gz",
+  "integrity": "sha256-227h6DkTTz20329MCzWzFBxzNd87eXtueFWQg/zC8cI=",
+  "strip_prefix": "tar.bzl-0.10.10"
+}

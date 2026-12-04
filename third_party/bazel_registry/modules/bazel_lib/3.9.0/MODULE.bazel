@@ -1,12 +1,12 @@
 module(
     name = 'bazel_lib',
     bazel_compatibility = ['>=6.0.0'],
-    version = '3.8.1',
+    version = '3.9.0',
 )
 
 bazel_dep(
     name = 'bazel_features',
-    version = '1.56.0',
+    version = '1.57.0',
 )
 
 bazel_dep(

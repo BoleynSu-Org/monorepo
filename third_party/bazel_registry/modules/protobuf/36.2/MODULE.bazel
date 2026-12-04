@@ -33,7 +33,7 @@ bazel_dep(
 
 bazel_dep(
     name = 'bazel_features',
-    version = '1.56.0',
+    version = '1.57.0',
     repo_name = 'proto_bazel_features',
 )
 
