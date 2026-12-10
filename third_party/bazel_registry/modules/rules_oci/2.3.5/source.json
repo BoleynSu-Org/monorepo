@@ -1,5 +1,8 @@
 {
   "url": "https://github.com/bazel-contrib/rules_oci/archive/refs/tags/v2.3.5.tar.gz",
   "integrity": "sha256-EAtPqQ2afTQcO/AsI1QQbCqH3aqqi5H+9lw5GHd5ejg=",
+  "patches": {
+    "patch-100000.patch": "sha256-xbs2Ksxtdf+YBEzIfBzKASLj+jWnuGLR0hjg5vWX5rg="
+  },
   "strip_prefix": "rules_oci-2.3.5"
 }

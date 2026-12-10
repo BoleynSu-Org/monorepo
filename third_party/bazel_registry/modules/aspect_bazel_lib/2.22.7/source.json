@@ -1,5 +1,0 @@
-{
-  "url": "https://github.com/aspect-build/bazel-lib/releases/download/v2.22.7/bazel-lib-v2.22.7.tar.gz",
-  "integrity": "sha256-xFUEd37+5F0nUItDVw+BLwuD0oMYVg1pAo0FtGKRkzM=",
-  "strip_prefix": "bazel-lib-2.22.7"
-}

@@ -93,6 +93,8 @@ DEPS = {
             "updated_on": "2026-11-28",
             "version": "v2.3.5",
             "module_version": "2.3.5",
+            "module_file": "@boleynsu_org//third_party/rules_oci:repo.MODULE.bazel",
+            "patches": ["@boleynsu_org//third_party/rules_oci:bazel_lib.patch"],
         },
         {
             "name": "bazel_skylib",
@@ -470,43 +472,6 @@ DEPS = {
             "module_version": "2.4.21",
         },
         {
-            "name": "aspect_bazel_lib",
-            "type": "http_archive",
-            "version": "v2.22.7",
-            "version_regex": "v(2\\..*)",
-            "sha256": "c45504777efee45d27508b43570f812f0b83d28318560d69028d05b462919333",
-            "strip_prefix": "bazel-lib-2.22.7",
-            "url": "https://github.com/aspect-build/bazel-lib/releases/download/v2.22.7/bazel-lib-v2.22.7.tar.gz",
-            "updated_on": "2026-12-10",
-            "override_updater": [
-                {
-                    "type": "deps_updater",
-                    "name": "bazel_deps",
-                    "extra_args": [{
-                        "name": "fields",
-                        "value": ["version"],
-                    }],
-                },
-                {
-                    "type": "shell",
-                    "cmd": "echo DEPS_UPDATER_url=https://github.com/aspect-build/bazel-lib/releases/download/${DEPS_UPDATER_version}/bazel-lib-${DEPS_UPDATER_version}.tar.gz\n",
-                },
-                {
-                    "type": "deps_updater",
-                    "name": "bazel_deps",
-                    "extra_args": [{
-                        "name": "fields",
-                        "value": [
-                            "sha256",
-                            "strip_prefix",
-                        ],
-                    }],
-                },
-            ],
-            "module_version": "2.22.7",
-            "module_file": "@boleynsu_org//third_party/aspect_bazel_lib:repo.MODULE.bazel",
-        },
-        {
             "name": "buildozer",
             "type": "http_archive",
             "version": "v10.1.0",
@@ -572,16 +537,6 @@ DEPS = {
             "updated_on": "2026-10-25",
             "module_version": "2.5.1",
             "module_file_content": 'module(name = "abseil-py")\n\nbazel_dep(name = "rules_cc", version = "0.2.16")\nbazel_dep(name = "rules_python", version = "1.8.1")\n\nregister_toolchains("@rules_python//python/runtime_env_toolchains:all")\n',
-        },
-        {
-            "name": "container_structure_test",
-            "type": "http_archive",
-            "version": "v1.22.1",
-            "sha256": "186bb1493ebb3c597e53b2a7abd5460c683c63d404e44a64223d26bb3315841d",
-            "strip_prefix": "container-structure-test-1.22.1",
-            "url": "https://github.com/GoogleContainerTools/container-structure-test/archive/refs/tags/v1.22.1.tar.gz",
-            "updated_on": "2026-01-17",
-            "module_version": "1.22.1",
         },
         {
             "name": "abseil-cpp",

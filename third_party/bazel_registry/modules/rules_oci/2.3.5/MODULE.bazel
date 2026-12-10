@@ -5,8 +5,9 @@ module(
 )
 
 bazel_dep(
-    name = 'aspect_bazel_lib',
-    version = '2.22.7',
+    name = 'bazel_lib',
+    version = '3.9.0',
+    repo_name = 'aspect_bazel_lib',
 )
 
 bazel_dep(
@@ -17,6 +18,11 @@ bazel_dep(
 bazel_dep(
     name = 'bazel_skylib',
     version = '1.9.2',
+)
+
+bazel_dep(
+    name = 'jq.bzl',
+    version = '0.8.0',
 )
 
 bazel_dep(
@@ -71,11 +77,8 @@ register_toolchains(
 )
 
 toolchains_1 = use_extension(
-    '@aspect_bazel_lib//lib:extensions.bzl',
+    '@jq.bzl//jq:extensions.bzl',
     'toolchains',
-)
-
-toolchains_1.jq(
 )
 
 use_repo(

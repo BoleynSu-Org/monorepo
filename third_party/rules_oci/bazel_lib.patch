@@ -1,0 +1,154 @@
+diff --git cosign/private/attest.bzl cosign/private/attest.bzl
+index 5953ef3..26ab1cd 100644
+--- cosign/private/attest.bzl
++++ cosign/private/attest.bzl
+@@ -56,7 +56,7 @@ _attrs = {
+ 
+ def _cosign_attest_impl(ctx):
+     cosign = ctx.toolchains["@rules_oci//cosign:toolchain_type"]
+-    jq = ctx.toolchains["@aspect_bazel_lib//lib:jq_toolchain_type"]
++    jq = ctx.toolchains["@jq.bzl//jq/toolchain:type"]
+ 
+     if ctx.attr.repository and (ctx.attr.repository.find(":") != -1 or ctx.attr.repository.find("@") != -1):
+         fail("repository attribute should not contain digest or tag.")
+@@ -98,6 +98,6 @@ cosign_attest = rule(
+     executable = True,
+     toolchains = [
+         "@rules_oci//cosign:toolchain_type",
+-        "@aspect_bazel_lib//lib:jq_toolchain_type",
++        "@jq.bzl//jq/toolchain:type",
+     ],
+ )
+diff --git cosign/private/sign.bzl cosign/private/sign.bzl
+index 2e47849..752b5de 100644
+--- cosign/private/sign.bzl
++++ cosign/private/sign.bzl
+@@ -52,7 +52,7 @@ _attrs = {
+ 
+ def _cosign_sign_impl(ctx):
+     cosign = ctx.toolchains["@rules_oci//cosign:toolchain_type"]
+-    jq = ctx.toolchains["@aspect_bazel_lib//lib:jq_toolchain_type"]
++    jq = ctx.toolchains["@jq.bzl//jq/toolchain:type"]
+ 
+     if ctx.attr.repository and (ctx.attr.repository.find(":") != -1 or ctx.attr.repository.find("@") != -1):
+         fail("repository attribute should not contain digest or tag.")
+@@ -89,6 +89,6 @@ cosign_sign = rule(
+     executable = True,
+     toolchains = [
+         "@rules_oci//cosign:toolchain_type",
+-        "@aspect_bazel_lib//lib:jq_toolchain_type",
++        "@jq.bzl//jq/toolchain:type",
+     ],
+ )
+diff --git oci/BUILD.bazel oci/BUILD.bazel
+index f1b48b4..e2c8e93 100644
+--- oci/BUILD.bazel
++++ oci/BUILD.bazel
+@@ -56,7 +56,7 @@ bzl_library(
+         "//oci/private:push",
+         "@aspect_bazel_lib//lib:copy_file",
+         "@aspect_bazel_lib//lib:directory_path",
+-        "@aspect_bazel_lib//lib:jq",
++        "@jq.bzl//jq:jq",
+         "@bazel_skylib//lib:types",
+         "@bazel_skylib//rules:write_file",
+     ],
+diff --git oci/defs.bzl oci/defs.bzl
+index 05ff3f3..1d2a503 100644
+--- oci/defs.bzl
++++ oci/defs.bzl
+@@ -8,7 +8,7 @@ load("@rules_oci//oci:defs.bzl", ...)
+ 
+ load("@aspect_bazel_lib//lib:copy_file.bzl", "copy_file")
+ load("@aspect_bazel_lib//lib:directory_path.bzl", "directory_path")
+-load("@aspect_bazel_lib//lib:jq.bzl", "jq")
++load("@jq.bzl//jq:jq.bzl", "jq")
+ load("@aspect_bazel_lib//lib:utils.bzl", "propagate_common_rule_attributes", "propagate_well_known_tags")
+ load("@bazel_skylib//lib:types.bzl", "types")
+ load("@bazel_skylib//rules:write_file.bzl", "write_file")
+diff --git oci/private/image.bzl oci/private/image.bzl
+index 5fb847d..6d14b4a 100644
+--- oci/private/image.bzl
++++ oci/private/image.bzl
+@@ -141,7 +141,7 @@ def _oci_image_impl(ctx):
+         fail("'os', 'architecture' and 'variant' come from the image provided by 'base' and cannot be overridden.")
+ 
+     regctl = ctx.toolchains["@rules_oci//oci:regctl_toolchain_type"]
+-    jq = ctx.toolchains["@aspect_bazel_lib//lib:jq_toolchain_type"]
++    jq = ctx.toolchains["@jq.bzl//jq/toolchain:type"]
+     coreutils = ctx.toolchains["@aspect_bazel_lib//lib:coreutils_toolchain_type"]
+     zstd = ctx.toolchains["@aspect_bazel_lib//lib:zstd_toolchain_type"]
+ 
+@@ -277,7 +277,7 @@ oci_image = rule(
+     attrs = dict(_attrs, **resource_set_attr),
+     doc = _DOC,
+     toolchains = [
+-        "@aspect_bazel_lib//lib:jq_toolchain_type",
++        "@jq.bzl//jq/toolchain:type",
+         "@aspect_bazel_lib//lib:coreutils_toolchain_type",
+         "@aspect_bazel_lib//lib:zstd_toolchain_type",
+         "@rules_oci//oci:regctl_toolchain_type",
+diff --git oci/private/image_index.bzl oci/private/image_index.bzl
+index 40389f5..3277cbb 100644
+--- oci/private/image_index.bzl
++++ oci/private/image_index.bzl
+@@ -105,7 +105,7 @@ def _oci_image_index_impl(ctx):
+     if len(ctx.attr.platforms) > 0 and len(ctx.attr.images) != len(ctx.attr.platforms):
+         fail("platforms can only be specified when there is exactly one image in the images attribute.")
+ 
+-    jq = ctx.toolchains["@aspect_bazel_lib//lib:jq_toolchain_type"]
++    jq = ctx.toolchains["@jq.bzl//jq/toolchain:type"]
+     coreutils = ctx.toolchains["@aspect_bazel_lib//lib:coreutils_toolchain_type"]
+ 
+     launcher = ctx.actions.declare_file("image_index_{}.sh".format(ctx.label.name))
+@@ -148,7 +148,7 @@ oci_image_index = rule(
+     attrs = _attrs,
+     doc = _DOC,
+     toolchains = [
+-        "@aspect_bazel_lib//lib:jq_toolchain_type",
++        "@jq.bzl//jq/toolchain:type",
+         "@aspect_bazel_lib//lib:coreutils_toolchain_type",
+     ],
+ )
+diff --git oci/private/load.bzl oci/private/load.bzl
+index 5b543fa..225fced 100644
+--- oci/private/load.bzl
++++ oci/private/load.bzl
+@@ -148,7 +148,7 @@ def _get_workspace_root_path(ctx, file):
+     return file.root.path
+ 
+ def _load_impl(ctx):
+-    jq = ctx.toolchains["@aspect_bazel_lib//lib:jq_toolchain_type"]
++    jq = ctx.toolchains["@jq.bzl//jq/toolchain:type"]
+     coreutils = ctx.toolchains["@aspect_bazel_lib//lib:coreutils_toolchain_type"]
+     bsdtar = ctx.toolchains["@tar.bzl//tar/toolchain:type"]
+     bsdtar_target = ctx.toolchains["@tar.bzl//tar/toolchain:target_type"]
+@@ -259,7 +259,7 @@ oci_load = rule(
+     toolchains = [
+         "@bazel_tools//tools/sh:toolchain_type",
+         "@aspect_bazel_lib//lib:coreutils_toolchain_type",
+-        "@aspect_bazel_lib//lib:jq_toolchain_type",
++        "@jq.bzl//jq/toolchain:type",
+         "@tar.bzl//tar/toolchain:type",
+         "@tar.bzl//tar/toolchain:target_type",
+     ],
+diff --git oci/repositories.bzl oci/repositories.bzl
+index 3bcd9a5..44b2b1e 100644
+--- oci/repositories.bzl
++++ oci/repositories.bzl
+@@ -4,7 +4,6 @@ load(
+     "@aspect_bazel_lib//lib:repositories.bzl",
+     "register_copy_to_directory_toolchains",
+     "register_coreutils_toolchains",
+-    "register_jq_toolchains",
+     "register_zstd_toolchains",
+ )
+ load("@bazel_features//:deps.bzl", "bazel_features_deps")
+@@ -118,7 +117,6 @@ def oci_register_toolchains(name, register = True):
+     """
+     if register:
+         bazel_features_deps()
+-        register_jq_toolchains(register = register)
+         register_coreutils_toolchains(register = register)
+         register_copy_to_directory_toolchains(register = register)
+         register_zstd_toolchains(register = register)
