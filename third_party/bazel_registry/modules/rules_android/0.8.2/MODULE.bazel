@@ -21,7 +21,7 @@ bazel_dep(
 
 bazel_dep(
     name = 'rules_cc',
-    version = '0.2.27',
+    version = '0.2.29',
 )
 
 bazel_dep(
@@ -41,7 +41,7 @@ use_repo(
 
 bazel_dep(
     name = 'protobuf',
-    version = '36.2',
+    version = '37.0',
     repo_name = 'com_google_protobuf',
 )
 
@@ -82,7 +82,7 @@ bazel_dep(
 
 bazel_dep(
     name = 'gazelle',
-    version = '0.54.0',
+    version = '0.55.0',
     repo_name = 'bazel_gazelle',
 )
 
@@ -121,7 +121,7 @@ use_repo(
 
 bazel_dep(
     name = 'rules_python',
-    version = '2.4.6',
+    version = '2.5.2',
     repo_name = 'rules_python',
 )
 

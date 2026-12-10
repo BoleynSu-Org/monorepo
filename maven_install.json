@@ -45,8 +45,8 @@
     "io.undertow:undertow-core": -1393993686,
     "junit:junit": -744267592,
     "org.apache.commons:commons-text": -1886494041,
-    "org.apache.tomcat.embed:tomcat-embed-core": 664085060,
-    "org.apache.tomcat.embed:tomcat-embed-jasper": -854992346,
+    "org.apache.tomcat.embed:tomcat-embed-core": -445207462,
+    "org.apache.tomcat.embed:tomcat-embed-jasper": -1964284868,
     "org.checkerframework:checker-qual": -819031361,
     "org.codehaus.mojo:animal-sniffer-annotations": -954630983,
     "org.mariadb.jdbc:mariadb-java-client": 1375792560,
@@ -137,10 +137,10 @@
     "org.apache.commons:commons-text": 869132518,
     "org.apache.httpcomponents:httpclient": 1135120627,
     "org.apache.httpcomponents:httpcore": 67453319,
-    "org.apache.tomcat.embed:tomcat-embed-core": 916687143,
-    "org.apache.tomcat.embed:tomcat-embed-el": 1105927721,
-    "org.apache.tomcat.embed:tomcat-embed-jasper": -389232730,
-    "org.apache.tomcat:tomcat-annotations-api": 956879606,
+    "org.apache.tomcat.embed:tomcat-embed-core": -1703186457,
+    "org.apache.tomcat.embed:tomcat-embed-el": 84717887,
+    "org.apache.tomcat.embed:tomcat-embed-jasper": -378664262,
+    "org.apache.tomcat:tomcat-annotations-api": 1196926675,
     "org.checkerframework:checker-qual": 1860567376,
     "org.codehaus.mojo:animal-sniffer-annotations": 923208762,
     "org.eclipse.jdt:ecj": 1691839129,
@@ -628,27 +628,27 @@
     },
     "org.apache.tomcat.embed:tomcat-embed-core": {
       "shasums": {
-        "jar": "45302cad046c8b8c51ba80b34f2a01d1c75a66792587c3ac5e8fda9ff8abf837"
+        "jar": "0743278a16033d44e83f70dd26f5a7cfad2d8d7f6068c76cfc3201c89a1323a9"
       },
-      "version": "11.0.29"
+      "version": "11.0.30"
     },
     "org.apache.tomcat.embed:tomcat-embed-el": {
       "shasums": {
-        "jar": "7d0dcc2b9720333e459209426fb23f135d63dbfc3afc8918801b70549503ee3c"
+        "jar": "86efcb8abd3a2aba0abafc8cf970fe83a4cbaa74ea81d80e5a55b32a38046396"
       },
-      "version": "11.0.29"
+      "version": "11.0.30"
     },
     "org.apache.tomcat.embed:tomcat-embed-jasper": {
       "shasums": {
-        "jar": "230b98b0f56fcebc8e4a848a47beb1bb7e0c296d4c56ef3d1aa9fced9018d7e6"
+        "jar": "8a09bb4e2c3f2645af86d29ae6efba81beb5c84a428616ca4548d60b5e35cbd9"
       },
-      "version": "11.0.29"
+      "version": "11.0.30"
     },
     "org.apache.tomcat:tomcat-annotations-api": {
       "shasums": {
-        "jar": "9271ec566115f35ef84649f31f45704e1e7b4b94da74a59d0780d1faa4668379"
+        "jar": "1d1c75142eab38a1626740c69100d51b2fa69decdad6164d7cfb74aa3799d69f"
       },
-      "version": "11.0.29"
+      "version": "11.0.30"
     },
     "org.checkerframework:checker-qual": {
       "shasums": {

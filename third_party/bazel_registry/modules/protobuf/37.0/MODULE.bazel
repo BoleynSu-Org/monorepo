@@ -1,6 +1,6 @@
 module(
     name = 'protobuf',
-    version = '36.2',
+    version = '37.0',
     bazel_compatibility = ['>=8.0.0'],
     repo_name = 'com_google_protobuf',
 )
@@ -23,7 +23,7 @@ bazel_dep(
 
 bazel_dep(
     name = 'rules_cc',
-    version = '0.2.27',
+    version = '0.2.29',
 )
 
 bazel_dep(
@@ -31,10 +31,13 @@ bazel_dep(
     version = '1.4',
 )
 
-bazel_dep(
-    name = 'bazel_features',
-    version = '1.57.0',
-    repo_name = 'proto_bazel_features',
+proto_bazel_features = use_repo_rule(
+    '//bazel/private/oss:proto_bazel_features.bzl',
+    'proto_bazel_features',
+)
+
+proto_bazel_features(
+    name = 'proto_bazel_features',
 )
 
 bazel_dep(
@@ -69,12 +72,12 @@ bazel_dep(
 
 bazel_dep(
     name = 'rules_python',
-    version = '2.4.6',
+    version = '2.5.2',
 )
 
 bazel_dep(
     name = 'rules_rust',
-    version = '0.70.0',
+    version = '0.75.0',
 )
 
 bazel_dep(
@@ -152,13 +155,13 @@ local_runtime_toolchains_repo(
 )
 
 crate = use_extension(
-    '@rules_rust//crate_universe:extension.bzl',
+    '@rules_rust//crate_universe:extensions.bzl',
     'crate',
 )
 
 crate.spec(
     package = 'googletest',
-    version = '>0.0.0',
+    version = '0.14.2',
 )
 
 crate.spec(
@@ -168,20 +171,23 @@ crate.spec(
 
 crate.spec(
     package = 'paste',
-    version = '>=1',
+    version = '1.0.15',
 )
 
 crate.spec(
     package = 'quote',
-    version = '>=1',
+    version = '1.0.38',
 )
 
 crate.spec(
+    features = ['full'],
     package = 'syn',
-    version = '2',
+    version = '>=2, <3',
 )
 
 crate.from_specs(
+    cargo_lockfile = '//rust:Cargo.lock',
+    lockfile = '//rust:Cargo.Bazel.lock',
 )
 
 use_repo(
@@ -226,4 +232,59 @@ register_toolchains(
     '//toolchain:win32-toolchain',
     '//toolchain:win64-toolchain',
     '//toolchain:k8-toolchain',
+)
+
+flag_alias(
+    name = 'experimental_proto_descriptor_sets_include_source_info',
+    starlark_flag = '@//bazel/flags:experimental_proto_descriptor_sets_include_source_info',
+)
+
+flag_alias(
+    name = 'experimental_protoc_opts',
+    starlark_flag = '@//bazel/flags:protocopt',
+)
+
+flag_alias(
+    name = 'protocopt',
+    starlark_flag = '@//bazel/flags:protocopt',
+)
+
+flag_alias(
+    name = 'proto_compiler',
+    starlark_flag = '@//bazel/flags:proto_compiler',
+)
+
+flag_alias(
+    name = 'proto_toolchain_for_cc',
+    starlark_flag = '@//bazel/flags/cc:proto_toolchain_for_cc',
+)
+
+flag_alias(
+    name = 'proto_toolchain_for_java',
+    starlark_flag = '@//bazel/flags/java:proto_toolchain_for_java',
+)
+
+flag_alias(
+    name = 'proto_toolchain_for_javalite',
+    starlark_flag = '@//bazel/flags/java:proto_toolchain_for_javalite',
+)
+
+flag_alias(
+    name = 'strict_proto_deps',
+    starlark_flag = '@//bazel/flags:strict_proto_deps',
+)
+
+flag_alias(
+    name = 'strict_public_imports',
+    starlark_flag = '@//bazel/flags:strict_public_imports',
+)
+
+flag_alias(
+    name = 'cc_proto_library_header_suffixes',
+    starlark_flag = '@//bazel/flags/cc:cc_proto_library_header_suffixes',
+)
+
+flag_alias(
+    name = 'cc_proto_library_source_suffixes',
+    starlark_flag = '@//bazel/flags/cc:cc_proto_library_source_suffixes',
 )

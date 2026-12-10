@@ -1,7 +1,7 @@
 module(
     name = 'toolchains_llvm',
     bazel_compatibility = ['>=7.0.0'],
-    version = '1.13.0',
+    version = '1.14.0',
 )
 
 bazel_dep(
@@ -15,13 +15,14 @@ bazel_dep(
 )
 
 bazel_dep(
-    name = 'aspect_bazel_lib',
-    version = '2.22.5',
+    name = 'bazel_lib',
+    version = '3.9.0',
+    repo_name = 'aspect_bazel_lib',
 )
 
 bazel_dep(
     name = 'rules_cc',
-    version = '0.2.27',
+    version = '0.2.29',
 )
 
 bazel_dep(

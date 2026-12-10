@@ -1,7 +1,12 @@
 module(
     name = 'gazelle',
-    version = '0.54.0',
+    version = '0.55.0',
     repo_name = 'bazel_gazelle',
+)
+
+bazel_dep(
+    name = 'apple_support',
+    version = '2.13.0',
 )
 
 bazel_dep(
@@ -21,13 +26,13 @@ bazel_dep(
 
 bazel_dep(
     name = 'protobuf',
-    version = '36.2',
+    version = '37.0',
     repo_name = 'com_google_protobuf',
 )
 
 bazel_dep(
     name = 'rules_cc',
-    version = '0.2.27',
+    version = '0.2.29',
 )
 
 bazel_dep(
@@ -95,4 +100,5 @@ use_repo(
     'bazel_gazelle_go_repository_config',
     'com_github_golang_protobuf',
     'org_golang_google_protobuf',
+    'org_golang_x_tools',
 )

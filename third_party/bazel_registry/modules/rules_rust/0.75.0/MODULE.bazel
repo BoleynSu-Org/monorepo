@@ -1,6 +1,6 @@
 module(
     name = 'rules_rust',
-    version = '0.70.0',
+    version = '0.75.0',
 )
 
 bazel_dep(
@@ -20,7 +20,7 @@ bazel_dep(
 
 bazel_dep(
     name = 'rules_cc',
-    version = '0.2.27',
+    version = '0.2.29',
 )
 
 bazel_dep(
@@ -36,7 +36,6 @@ bazel_dep(
 bazel_dep(
     name = 'apple_support',
     version = '2.13.0',
-    repo_name = 'build_bazel_apple_support',
 )
 
 i = use_extension(
@@ -52,6 +51,7 @@ use_repo(
     'rrra__clap-4.6.0',
     'rrra__env_logger-0.11.10',
     'rrra__itertools-0.14.0',
+    'rrra__jsonc-parser-0.26.2',
     'rrra__log-0.4.29',
     'rrra__serde-1.0.228',
     'rrra__serde_json-1.0.149',
@@ -120,7 +120,7 @@ use_repo(
     'cui',
     'cui__anyhow-1.0.98',
     'cui__camino-1.1.9',
-    'cui__cargo-lock-10.1.0',
+    'cui__cargo-lock-11.1.0',
     'cui__cargo-platform-0.1.9',
     'cui__cargo_metadata-0.19.2',
     'cui__cargo_toml-0.22.3',
@@ -137,7 +137,7 @@ use_repo(
     'cui__pathdiff-0.2.3',
     'cui__regex-1.11.1',
     'cui__semver-1.0.26',
-    'cui__serde-1.0.219',
+    'cui__serde-1.0.229',
     'cui__serde_json-1.0.140',
     'cui__serde_starlark-0.1.17',
     'cui__sha2-0.10.8',

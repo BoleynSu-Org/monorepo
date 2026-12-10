@@ -1,0 +1,5 @@
+{
+  "url": "https://github.com/bazel-contrib/rules_python/releases/download/2.5.2/rules_python-2.5.2.tar.gz",
+  "integrity": "sha256-ROmIsBKHO0fHEPU7/NVh4CP5BBfrKZHaYc+SBeLxb2o=",
+  "strip_prefix": "rules_python-2.5.2"
+}

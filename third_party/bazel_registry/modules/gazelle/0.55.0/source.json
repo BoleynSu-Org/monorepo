@@ -1,0 +1,5 @@
+{
+  "url": "https://github.com/bazelbuild/bazel-gazelle/archive/refs/tags/v0.55.0.tar.gz",
+  "integrity": "sha256-glisSJo3yUQb8oyvCVoiCey5T/H4EwdX+OXq3P/jwSI=",
+  "strip_prefix": "bazel-gazelle-0.55.0"
+}

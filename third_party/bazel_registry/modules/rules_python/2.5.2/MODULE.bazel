@@ -1,6 +1,6 @@
 module(
     name = 'rules_python',
-    version = '2.4.6',
+    version = '2.5.2',
 )
 
 bazel_dep(
@@ -25,7 +25,7 @@ bazel_dep(
 
 bazel_dep(
     name = 'rules_cc',
-    version = '0.2.27',
+    version = '0.2.29',
 )
 
 bazel_dep(
@@ -35,13 +35,21 @@ bazel_dep(
 
 bazel_dep(
     name = 'protobuf',
-    version = '36.2',
+    version = '37.0',
     repo_name = 'com_google_protobuf',
 )
 
 config = use_extension(
     '//python/extensions:config.bzl',
     'config',
+)
+
+config.internal_configure(
+    tool_deps_dev_only = True,
+)
+
+config.explicit_init_py(
+    default = True,
 )
 
 use_repo(
@@ -63,6 +71,11 @@ use_repo(
     'pypi__wheel',
     'pypi__zipp',
     'rules_python_internal',
+    'rules_python_tools',
+)
+
+register_toolchains(
+    '@rules_python_tools//toolchains:all',
 )
 
 python = use_extension(
@@ -101,8 +114,25 @@ pip.parse(
     target_platforms = ['linux_aarch64', 'linux_x86_64', 'osx_aarch64', 'osx_x86_64', 'windows_aarch64', 'windows_x86_64'],
 )
 
+pip.dep(
+    name = 'pytest',
+)
+
+pip.dep(
+    name = 'pytest-bazel',
+)
+
+pip.dep(
+    name = 'pytest-randomly',
+)
+
+pip.dep(
+    name = 'pytest-shard',
+)
+
 use_repo(
     pip,
+    'pypi',
     'rules_python_publish_deps',
 )
 

@@ -1,6 +1,6 @@
 module(
     name = 'rules_cc',
-    version = '0.2.27',
+    version = '0.2.29',
 )
 
 bazel_dep(
@@ -25,7 +25,7 @@ bazel_dep(
 
 bazel_dep(
     name = 'protobuf',
-    version = '36.2',
+    version = '37.0',
     repo_name = 'com_google_protobuf',
 )
 
@@ -40,8 +40,19 @@ use_repo(
     'local_config_cc_toolchains',
 )
 
+apple_cc_configure_extension = use_extension(
+    '@apple_support//crosstool:setup.bzl',
+    'apple_cc_configure_extension',
+)
+
+use_repo(
+    apple_cc_configure_extension,
+    'local_config_apple_cc_toolchains',
+)
+
 register_toolchains(
     '@local_config_cc_toolchains//:all',
+    '@local_config_apple_cc_toolchains//:all',
     '//cc/private/toolchain/test:default_test_runner_toolchain',
 )
 

@@ -11,7 +11,7 @@ bazel_dep(
 
 bazel_dep(
     name = 'protobuf',
-    version = '36.2',
+    version = '37.0',
 )
 
 bazel_dep(
@@ -31,7 +31,7 @@ bazel_dep(
 
 bazel_dep(
     name = 'rules_cc',
-    version = '0.2.27',
+    version = '0.2.29',
 )
 
 bazel_dep(
