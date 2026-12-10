@@ -676,6 +676,7 @@ maven_deps:
   version: 2.0.1
   version_regex: (.*)(?:|\.Final)
   updated_on: '2025-10-25'
+  expires_on: '2027-10-25'
   module_version: 2.0.1
 - name: com.googlecode.owasp-java-html-sanitizer:owasp-java-html-sanitizer
   version: '20261110.1'
