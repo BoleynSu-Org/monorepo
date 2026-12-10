@@ -193,26 +193,26 @@ bazel_deps:
   module_version: 1.37.4
 - name: sysroot_linux_x86_64
   type: http_archive
-  version: 43-20261027.051859-20261028.042643
+  version: 44-20261210.070620-20261210.090145
   version_regex: ([0-9.]*)-([0-9.]*)-([0-9.]*)
-  sha256: 6816a1d5dd662e20ebfa05d59721b810a1366179078c1c40863f29544cf19fbd
-  url: https://public-artifacts.storage.boleyn.su/prebuilt/sysroot/43-20261027.051859-20261028.042643/sysroot_linux_x86_64.tar.gz
-  updated_on: '2026-10-28'
+  sha256: d8d0df59ffbb81990ce5dac45c3fe16d79f2526dbb6899a65aca71f8e638088c
+  url: https://public-artifacts.storage.boleyn.su/prebuilt/sysroot/44-20261210.070620-20261210.090145/sysroot_linux_x86_64.tar.gz
+  updated_on: '2026-12-10'
   build_file_content: |
     filegroup(
         name = "sysroot",
         srcs = glob(["**"], exclude = ["etc/shadow", "etc/gshadow"]),
         visibility = ["//visibility:public"],
     )
-  module_version: 43.20261027.51859.20261028.42643
+  module_version: 44.20261210.70620.20261210.90145
 - name: clang_linux_x86_64
   type: http_archive
-  version: 23.1.4-43-20261021.041132-20261021.103208
+  version: 23.1.7-44-20261210.070620-20261210.090145
   version_regex: ([0-9.]*)-([0-9.]*)-([0-9.]*)-([0-9.]*)
-  sha256: 710d300d11255e9324df3b3cf89663e6078a91832d22762712628ecc5e1141fa
-  url: https://public-artifacts.storage.boleyn.su/prebuilt/clang/23.1.4-43-20261021.041132-20261021.103208/clang_linux_x86_64.tar.gz
-  updated_on: '2026-10-25'
-  module_version: 23.1.4.43.20261021.41132.20261021.103208
+  sha256: f53a44b0262b12c4a05e48324828e9bdb7d1b81872f1eb0cfdac927bec38c61a
+  url: https://public-artifacts.storage.boleyn.su/prebuilt/clang/23.1.7-44-20261210.070620-20261210.090145/clang_linux_x86_64.tar.gz
+  updated_on: '2026-12-10'
+  module_version: 23.1.7.44.20261210.70620.20261210.90145
 - name: bazel_features
   type: http_archive
   version: v1.57.0
@@ -332,10 +332,10 @@ bazel_deps:
   module_version: 0.8.1
 - name: rules_kotlin
   type: http_archive
-  url: https://github.com/bazelbuild/rules_kotlin/releases/download/v2.4.21/rules_kotlin-v2.4.21.tar.gz
-  sha256: aa3255452dbe9b52da2ba7787f0865f107805885109f39c3d5bafc21a521bcb6
-  version: v2.4.21
-  updated_on: '2026-10-25'
+  url: https://github.com/bazelbuild/rules_kotlin/releases/download/v2.5.0/rules_kotlin-v2.5.0.tar.gz
+  sha256: 1e969c73d3fae464233075f717d1868d74a543b342eb7c797f87b4a2c6806bc1
+  version: v2.5.0
+  updated_on: '2026-12-10'
   override_updater:
   - type: deps_updater
     name: bazel_deps
@@ -350,7 +350,7 @@ bazel_deps:
     extra_args:
     - name: fields
       value: [sha256]
-  module_version: 2.4.21
+  module_version: 2.5.0
 - name: buildozer
   type: http_archive
   version: v10.1.0
@@ -689,16 +689,16 @@ maven_deps:
 
 container_deps:
 - name: io_quay_boleynsu_ci_runner
-  version: 45-20261210.070620
+  version: 45-20261210.104011
   version_regex: ([0-9.]*)-([0-9.]*)
   registry: quay.io
   repository: boleynsu/ci-runner
-  tag: 45-20261210.070620
-  digest: sha256:aa062e1c1144a2ed1e0b686cdbea0becd358a7c434ceaa0639d44cacba758ae3
+  tag: 45-20261210.104011
+  digest: sha256:cf283691da4fdee16e8600f1ee0960fed76898952fd0507a398453de59609012
   updated_on: '2026-12-10'
   platforms:
   - linux/amd64
-  module_version: 45.20261210.70620
+  module_version: 45.20261210.104011
 - name: io_docker_index_library_mariadb
   version: 11.8.10
   version_regex: (11\.8\.[0-9]+)
@@ -742,40 +742,40 @@ container_deps:
   - linux/arm/v7
   module_version: 2.63.23
 - name: io_quay_boleynsu_oj_c99runner
-  version: 45-20261210.070620
+  version: 45-20261210.104011
   version_regex: ([0-9.]*)-([0-9.]*)
   registry: quay.io
   repository: boleynsu/oj-c99runner
-  tag: 45-20261210.070620
+  tag: 45-20261210.104011
   digest: sha256:216ac4ade122de803a0336f93f2c1ef5b4468ccba57598b226457bc58e555b17
   updated_on: '2026-12-10'
   platforms:
   - linux/amd64
   - linux/arm64/v8
-  module_version: 45.20261210.70620
+  module_version: 45.20261210.104011
 - name: io_quay_boleynsu_rbe_fedora
-  version: 45-20261210.070620
+  version: 45-20261210.104011
   version_regex: ([0-9.]*)-([0-9.]*)
   registry: quay.io
   repository: boleynsu/rbe-fedora
-  tag: 45-20261210.070620
+  tag: 45-20261210.104011
   digest: sha256:2deea2779b49ee4a455c4db378385f2979175601b889200e66cc461fccfa3098
   updated_on: '2026-12-10'
   platforms:
   - linux/amd64
-  module_version: 45.20261210.70620
+  module_version: 45.20261210.104011
 - name: io_quay_boleynsu_base
-  version: 45-20261210.070620
+  version: 45-20261210.104011
   version_regex: ([0-9.]*)-([0-9.]*)
   registry: quay.io
   repository: boleynsu/base
   digest: sha256:ac5634b3833446d18098f2364ca804360abc63b4266da2dbee6bb45ded8493e9
-  tag: 45-20261210.070620
+  tag: 45-20261210.104011
   updated_on: '2026-12-10'
   platforms:
   - linux/amd64
   - linux/arm64/v8
-  module_version: 45.20261210.70620
+  module_version: 45.20261210.104011
 
 toolchain_deps:
 - name: c
