@@ -353,11 +353,11 @@ bazel_deps:
   module_version: 2.5.0
 - name: buildozer
   type: http_archive
-  version: v10.1.0
-  sha256: 304b7ffc1843d20c43fb813714f2fafd74b1dc6126ce408802e003a6a3b8ff63
-  strip_prefix: buildozer-10.1.0
-  url: https://github.com/fmeum/buildozer/releases/download/v10.1.0/buildozer-v10.1.0.tar.gz
-  updated_on: '2026-09-23'
+  version: v10.3.0
+  sha256: 1a1b89108800f19cd77047631d24aff572fe1ba3d56231dd0b676a94b7f12ecd
+  strip_prefix: buildozer-10.3.0
+  url: https://github.com/fmeum/buildozer/releases/download/v10.3.0/buildozer-v10.3.0.tar.gz
+  updated_on: '2026-12-11'
   override_updater:
   - type: deps_updater
     name: bazel_deps
@@ -372,7 +372,7 @@ bazel_deps:
     extra_args:
     - name: fields
       value: [sha256, strip_prefix]
-  module_version: 10.1.0
+  module_version: 10.3.0
 - name: rules_android
   type: http_archive
   version: v0.8.2
