@@ -13,7 +13,7 @@ postsubmits:
       use-buildbuddy.k3s.cuhk.servers.boleyn.su: "true"
     spec:
       containers:
-        - image: quay.io/boleynsu/ci-runner@sha256:cf283691da4fdee16e8600f1ee0960fed76898952fd0507a398453de59609012
+        - image: quay.io/boleynsu/ci-runner@sha256:63eb146a3064f80b03e509207622ce4914bbd91c83cef688e0667b435504bb72
           command:
             - bazel
             - test

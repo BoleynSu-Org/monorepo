@@ -689,16 +689,16 @@ maven_deps:
 
 container_deps:
 - name: io_quay_boleynsu_ci_runner
-  version: 45-20261210.104011
+  version: 45-20261210.233800
   version_regex: ([0-9.]*)-([0-9.]*)
   registry: quay.io
   repository: boleynsu/ci-runner
-  tag: 45-20261210.104011
-  digest: sha256:cf283691da4fdee16e8600f1ee0960fed76898952fd0507a398453de59609012
-  updated_on: '2026-12-10'
+  tag: 45-20261210.233800
+  digest: sha256:63eb146a3064f80b03e509207622ce4914bbd91c83cef688e0667b435504bb72
+  updated_on: '2026-12-11'
   platforms:
   - linux/amd64
-  module_version: 45.20261210.104011
+  module_version: 45.20261210.233800
 - name: io_docker_index_library_mariadb
   version: 11.8.10
   version_regex: (11\.8\.[0-9]+)
@@ -719,14 +719,15 @@ container_deps:
   registry: index.docker.io
   repository: library/adminer
   tag: 6.3.2
-  digest: sha256:c03e38bb39280e0dd0fac4d7ecc444ab7a7640e6137cc923ec16dd85937ac766
-  updated_on: '2026-12-10'
+  digest: sha256:e015fdd6b4fbe785851f034c5fa1455faa44cfea66904580cc101a9a24b918e1
+  updated_on: '2026-12-11'
   platforms:
   - linux/amd64
   - linux/arm/v7
   - linux/arm64/v8
   - linux/386
   - linux/ppc64le
+  - linux/riscv64
   - linux/s390x
   module_version: 6.3.2
 - name: io_docker_index_filebrowser_filebrowser
