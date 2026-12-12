@@ -65,7 +65,7 @@
     },
     "@@rules_rust+//crate_universe/private:internal_extensions.bzl%cu_nr": {
       "general": {
-        "bzlTransitiveDigest": "VgYg2/ILV77TvV9i4GG2koYG7R8ZRZWONOfxSt0h3cQ=",
+        "bzlTransitiveDigest": "GZ0NqfKeJDYesFxOfkY9RSYQxrlc8B64aZUJd1U5MX0=",
         "usagesDigest": "/bGmDj4Nr856OGWTjcSOPnxG0gSTFtYse380wG1a98A=",
         "recordedInputs": [
           "REPO_MAPPING:apple_support+,bazel_features bazel_features+",

@@ -5,12 +5,12 @@ metadata:
 bazel_deps:
 - name: rules_cc
   type: http_archive
-  url: https://github.com/bazelbuild/rules_cc/archive/refs/tags/0.2.29.tar.gz
-  sha256: f3b2877728b8f460c48bd4024ea3c052cced8e2a9c173b9f907b95118aa3f343
-  version: 0.2.29
-  strip_prefix: rules_cc-0.2.29
-  updated_on: '2026-12-10'
-  module_version: 0.2.29
+  url: https://github.com/bazelbuild/rules_cc/archive/refs/tags/0.2.30.tar.gz
+  sha256: ea7344c3751f4dee1487423affa32e7d676095204d55709fcdc27ef78826eda3
+  version: 0.2.30
+  strip_prefix: rules_cc-0.2.30
+  updated_on: '2026-12-12'
+  module_version: 0.2.30
 - name: rules_java
   type: http_archive
   sha256: 6990c7b03640611b1bedb1f33a5a9df29fde8985d4469a5b0473db98fd66197b
