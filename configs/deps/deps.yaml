@@ -689,16 +689,16 @@ maven_deps:
 
 container_deps:
 - name: io_quay_boleynsu_ci_runner
-  version: 45-20261212.001416
+  version: 45-20261213.114800
   version_regex: ([0-9.]*)-([0-9.]*)
   registry: quay.io
   repository: boleynsu/ci-runner
-  tag: 45-20261212.001416
-  digest: sha256:63eb146a3064f80b03e509207622ce4914bbd91c83cef688e0667b435504bb72
-  updated_on: '2026-12-12'
+  tag: 45-20261213.114800
+  digest: sha256:4eb4fee1ddda8460288fca25cf995e1798532168a0f9b1ebe6150a699e846206
+  updated_on: '2026-12-13'
   platforms:
   - linux/amd64
-  module_version: 45.20261212.1416
+  module_version: 45.20261213.114800
 - name: io_docker_index_library_mariadb
   version: 11.8.10
   version_regex: (11\.8\.[0-9]+)
