@@ -1,0 +1,5 @@
+{
+  "url": "https://github.com/bazelbuild/rules_go/archive/refs/tags/v0.66.0.tar.gz",
+  "integrity": "sha256-hK10BRmSPE0c+hwslTbgeeu+nWwkqfHGIeBohFE/TgU=",
+  "strip_prefix": "rules_go-0.66.0"
+}
