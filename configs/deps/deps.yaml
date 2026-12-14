@@ -215,11 +215,11 @@ bazel_deps:
   module_version: 23.1.7.44.20261210.70620.20261210.90145
 - name: bazel_features
   type: http_archive
-  version: v1.57.0
-  sha256: 6791dbf85c0a8edf5be06d74bdf5161470dc91a802f4734cbf84d7d335cb3d9e
-  strip_prefix: bazel_features-1.57.0
-  url: https://github.com/bazel-contrib/bazel_features/releases/download/v1.57.0/bazel_features-v1.57.0.tar.gz
-  updated_on: '2026-12-04'
+  version: v1.58.0
+  sha256: 2064f33f3b5be9a9f877107c8e60efeb5b6c3746cc95be1b566939ca0a3e4b80
+  strip_prefix: bazel_features-1.58.0
+  url: https://github.com/bazel-contrib/bazel_features/releases/download/v1.58.0/bazel_features-v1.58.0.tar.gz
+  updated_on: '2026-12-14'
   override_updater:
   - type: deps_updater
     name: bazel_deps
@@ -234,7 +234,7 @@ bazel_deps:
     extra_args:
     - name: fields
       value: [sha256, strip_prefix]
-  module_version: 1.57.0
+  module_version: 1.58.0
 - name: com_google_protobuf
   module_name: protobuf
   type: http_archive
