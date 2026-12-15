@@ -1,7 +1,7 @@
 module(
     name = 'rules_java',
-    version = '9.9.0',
-    bazel_compatibility = ['>=7.0.0'],
+    version = '10.0.0',
+    bazel_compatibility = ['>=8.0.0'],
 )
 
 bazel_dep(
@@ -453,14 +453,4 @@ register_toolchains(
 
 register_toolchains(
     '@remotejdk25_win_arm64_toolchain_config_repo//:all',
-)
-
-compatibility_proxy = use_extension(
-    '//java:rules_java_deps.bzl',
-    'compatibility_proxy',
-)
-
-use_repo(
-    compatibility_proxy,
-    'compatibility_proxy',
 )

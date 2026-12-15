@@ -1,0 +1,5 @@
+{
+  "url": "https://github.com/bazelbuild/rules_java/archive/refs/tags/10.0.0.tar.gz",
+  "integrity": "sha256-wU6WUis3fgJKLBXlTTDQrM5bUc5/qI8BDLYD+8cUXV4=",
+  "strip_prefix": "rules_java-10.0.0"
+}

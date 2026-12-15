@@ -29,7 +29,7 @@ use_repo(
 
 bazel_dep(
     name = 'rules_java',
-    version = '9.9.0',
+    version = '10.0.0',
 )
 
 bazel_dep(
