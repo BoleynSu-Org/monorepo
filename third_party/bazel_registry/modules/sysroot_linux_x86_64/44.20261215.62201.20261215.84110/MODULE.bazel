@@ -1,0 +1,4 @@
+module(
+    name = 'sysroot_linux_x86_64',
+    version = '44.20261215.62201.20261215.84110',
+)
