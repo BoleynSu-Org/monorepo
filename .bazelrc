@@ -1,6 +1,5 @@
 # DO NOT EDIT! This file is auto-generated.
 # Run `bazel run //:bazelrc.genfile` to regenerate.
-common --enable_bzlmod=true
 common --lockfile_mode=error
 
 common --conlyopt=-std=gnu17
