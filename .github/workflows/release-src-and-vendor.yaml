@@ -34,12 +34,6 @@ jobs:
           git diff >vendor.patch
           zip -yuqr src-and-vendor.zip vendor.patch third_party/bazel_vendor/
 
-      - name: Clean bazel and bazelisk cache
-        run: |
-          set -euo pipefail
-          sudo rm $HOME/.cache/bazel -rf
-          sudo rm $HOME/.cache/bazelisk -rf
-
       - name: Run bazel test without network
         run: |
           set -euo pipefail
@@ -52,7 +46,7 @@ jobs:
 
           docker run --rm --network none \
             -v "$ws:$ws" -w "$ws" \
-            quay.io/boleynsu/ci-runner@sha256:fe211a8358cc0afe5bc09be21bab4217fc20d10acc8bf1d2cafea9d17f554aad \
+            quay.io/boleynsu/rbe-fedora@sha256:10ba3aa99e1ea9cde636ad043b8fd3eda0c957dd1754e4d0191b5c1183aaed92 \
             bash -c '
               set -euo pipefail
               ./third_party/bazel_vendor/bazel_linux_x86_64+/bazel --noworkspace_rc --bazelrc=tools/vendor/vendor.bazelrc --bazelrc=.bazelrc test --config=vendor-ci-build-and-test //...
