@@ -381,10 +381,10 @@ DEPS = {
         {
             "name": "apple_support",
             "type": "http_archive",
-            "url": "https://github.com/bazelbuild/apple_support/releases/download/2.13.0/apple_support.2.13.0.tar.gz",
-            "sha256": "b8a11db05edebccfc1fb34f05c59cb7f27e91f93aa66cbba4bcbde024dae7b86",
-            "version": "2.13.0",
-            "updated_on": "2026-12-02",
+            "url": "https://github.com/bazelbuild/apple_support/releases/download/2.14.0/apple_support.2.14.0.tar.gz",
+            "sha256": "ffa6c61a7d07345525ba299fe328a2ea9cafd146eff4996ad68e63abecd58aaa",
+            "version": "2.14.0",
+            "updated_on": "2026-12-16",
             "override_updater": [
                 {
                     "type": "deps_updater",
@@ -407,7 +407,7 @@ DEPS = {
                     }],
                 },
             ],
-            "module_version": "2.13.0",
+            "module_version": "2.14.0",
         },
         {
             "name": "stardoc",

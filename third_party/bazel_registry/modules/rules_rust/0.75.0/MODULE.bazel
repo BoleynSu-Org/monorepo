@@ -35,7 +35,7 @@ bazel_dep(
 
 bazel_dep(
     name = 'apple_support',
-    version = '2.13.0',
+    version = '2.14.0',
 )
 
 i = use_extension(
