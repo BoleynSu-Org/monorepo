@@ -14,6 +14,7 @@ bazel run --lockfile_mode=off @unpinned_pip//:pin
 
 bazel mod graph --lockfile_mode=update
 
+bazel run //.github/workflows:release-src-and-vendor.genfile
 bazel run //.prow:presubmit.genfile
 bazel run //.prow:postsubmit.genfile
 bazel run //oj/oj-server:versions.genfile
