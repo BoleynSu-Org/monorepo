@@ -1,7 +1,7 @@
 module(
     name = 'rules_android',
-    version = '0.8.2',
-    bazel_compatibility = ['>=7.7.0', '-8.0.0', '-8.0.1', '-8.1.0', '-8.1.1', '-8.2.0', '-8.2.1', '-8.3.0', '-8.3.1', '-8.4.0', '-8.4.1', '-8.4.2'],
+    version = '0.8.3',
+    bazel_compatibility = ['>=8.6.0'],
 )
 
 bazel_dep(
@@ -21,7 +21,7 @@ bazel_dep(
 
 bazel_dep(
     name = 'rules_cc',
-    version = '0.2.30',
+    version = '0.2.31',
 )
 
 bazel_dep(

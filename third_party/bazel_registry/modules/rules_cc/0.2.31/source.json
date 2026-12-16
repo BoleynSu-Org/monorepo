@@ -1,0 +1,5 @@
+{
+  "url": "https://github.com/bazelbuild/rules_cc/archive/refs/tags/0.2.31.tar.gz",
+  "integrity": "sha256-4ZIsGNoqO4UUpF2cCG7YQEaMk7j/FEnyW7g3AGczcp4=",
+  "strip_prefix": "rules_cc-0.2.31"
+}

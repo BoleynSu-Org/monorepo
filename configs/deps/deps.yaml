@@ -5,12 +5,12 @@ metadata:
 bazel_deps:
 - name: rules_cc
   type: http_archive
-  url: https://github.com/bazelbuild/rules_cc/archive/refs/tags/0.2.30.tar.gz
-  sha256: ea7344c3751f4dee1487423affa32e7d676095204d55709fcdc27ef78826eda3
-  version: 0.2.30
-  strip_prefix: rules_cc-0.2.30
-  updated_on: '2026-12-12'
-  module_version: 0.2.30
+  url: https://github.com/bazelbuild/rules_cc/archive/refs/tags/0.2.31.tar.gz
+  sha256: e1922c18da2a3b8514a45d9c086ed840468c93b8ff1449f25bb837006733729e
+  version: 0.2.31
+  strip_prefix: rules_cc-0.2.31
+  updated_on: '2026-12-16'
+  module_version: 0.2.31
 - name: rules_java
   type: http_archive
   sha256: c14e96522b377e024a2c15e54d30d0acce5b51ce7fa88f010cb603fbc7145d5e
@@ -174,10 +174,10 @@ bazel_deps:
   module_version: 1.1.0
 - name: kubectl_linux_amd64
   type: http_file
-  url: https://dl.k8s.io/release/v1.37.4/bin/linux/amd64/kubectl
-  sha256: dbb78632a3ce9f64c5dbe98bf4200d3063ef67f806745cdf95caf0e1497f4ca8
-  version: v1.37.4
-  updated_on: '2026-12-10'
+  url: https://dl.k8s.io/release/v1.38.0/bin/linux/amd64/kubectl
+  sha256: 1926169e7cc6b4db41157ea544fb523ef2bf610602d2685839e5628fea9c6cdd
+  version: v1.38.0
+  updated_on: '2026-12-16'
   executable: true
   override_updater:
   - type: shell
@@ -190,7 +190,7 @@ bazel_deps:
     extra_args:
     - name: fields
       value: [sha256]
-  module_version: 1.37.4
+  module_version: 1.38.0
 - name: sysroot_linux_x86_64
   type: http_archive
   version: 44-20261215.062201-20261215.084110
@@ -375,12 +375,12 @@ bazel_deps:
   module_version: 10.3.0
 - name: rules_android
   type: http_archive
-  version: v0.8.2
-  sha256: 542af8338228d4b32e0829a5e7bb16c904227e8177b3972ca2ee35e28bcb9799
-  strip_prefix: rules_android-0.8.2
-  url: https://github.com/bazelbuild/rules_android/archive/refs/tags/v0.8.2.tar.gz
-  updated_on: '2026-12-04'
-  module_version: 0.8.2
+  version: v0.8.3
+  sha256: ee04374bde28699e5348314790ce867dde4b2566357f5269b4546c4667fa0a10
+  strip_prefix: rules_android-0.8.3
+  url: https://github.com/bazelbuild/rules_android/archive/refs/tags/v0.8.3.tar.gz
+  updated_on: '2026-12-16'
+  module_version: 0.8.3
 - name: rules_robolectric
   type: http_archive
   version: '4.18.1'

@@ -1,0 +1,5 @@
+{
+  "url": "https://github.com/bazelbuild/rules_android/archive/refs/tags/v0.8.3.tar.gz",
+  "integrity": "sha256-7gQ3S94oaZ5TSDFHkM6Gfd5LJWY1f1JptFRsRmf6ChA=",
+  "strip_prefix": "rules_android-0.8.3"
+}
