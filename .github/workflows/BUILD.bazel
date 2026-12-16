@@ -1,0 +1,7 @@
+load("//tools/build/rules:genfile.bzl", "genfile")
+
+genfile(
+    name = "release-src-and-vendor",
+    src = "//configs/github:release-src-and-vendor.yaml",
+    out = "release-src-and-vendor.yaml",
+)

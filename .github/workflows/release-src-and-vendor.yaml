@@ -1,3 +1,5 @@
+# DO NOT EDIT! This file is auto-generated.
+# Run `bazel run //.github/workflows:release-src-and-vendor.genfile` to regenerate.
 name: Release source code and vendored dependencies
 
 on:
@@ -46,25 +48,16 @@ jobs:
           cd "$ws"
           unzip -q "$src_and_vendor_zip"
           patch -p1 <vendor.patch
+          chmod -R a+rwX "$ws"
 
-          # See https://github.com/actions/runner-images/issues/10443#issuecomment-2296608244
-          sudo sysctl -w kernel.unprivileged_userns_clone=1
-          # See https://github.com/lima-vm/lima/issues/2319#issuecomment-2094746425
-          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-
-          id=$(id -u)
-          unshare -r -n bash -c "
-            set -euo pipefail
-            ip link set dev lo up
-            unshare --map-user $id bash -c '
+          docker run --rm --network none \
+            -v "$ws:$ws" -w "$ws" \
+            quay.io/boleynsu/ci-runner@sha256:fe211a8358cc0afe5bc09be21bab4217fc20d10acc8bf1d2cafea9d17f554aad \
+            bash -c '
               set -euo pipefail
-              if bazelisk version; then
-                exit 1
-              fi
               ./third_party/bazel_vendor/bazel_linux_x86_64+/bazel --noworkspace_rc --bazelrc=tools/vendor/vendor.bazelrc --bazelrc=.bazelrc test --config=vendor-ci-build-and-test //...
               ./third_party/bazel_vendor/bazel_linux_x86_64+/bazel --noworkspace_rc --bazelrc=tools/vendor/vendor.bazelrc --bazelrc=.bazelrc test --config=vendor-ci-deploy //...
             '
-          "
 
       - name: Release
         uses: softprops/action-gh-release@v3

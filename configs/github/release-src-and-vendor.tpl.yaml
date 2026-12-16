@@ -1,0 +1,63 @@
+name: Release source code and vendored dependencies
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  release-src-and-vendor:
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Run bazel vendor
+        run: |
+          set -euo pipefail
+          # To workaround https://github.com/bazelbuild/bazel/issues/25503
+          python3 -m http.server 1993 2>/dev/null &
+          pid=$!
+          bazelisk --noworkspace_rc --bazelrc=tools/vendor/vendor.bazelrc --bazelrc=.bazelrc vendor --lockfile_mode=update --repo_env=PATH=$(pwd)/tools/vendor/bin:$PATH --config=vendor @bazel_linux_x86_64//:bazel
+          bazelisk --noworkspace_rc --bazelrc=tools/vendor/vendor.bazelrc --bazelrc=.bazelrc vendor --lockfile_mode=update --repo_env=PATH=$(pwd)/tools/vendor/bin:$PATH --config=vendor-ci-build-and-test //...
+          bazelisk --noworkspace_rc --bazelrc=tools/vendor/vendor.bazelrc --bazelrc=.bazelrc vendor --lockfile_mode=update --repo_env=PATH=$(pwd)/tools/vendor/bin:$PATH --config=vendor-ci-deploy //...
+          kill "$pid"
+
+      - name: Package source code and vendored dependencies
+        run: |
+          set -euo pipefail
+          git archive --format=zip --output=src-and-vendor.zip HEAD
+          chmod +r -R third_party/bazel_vendor/
+          find third_party/bazel_vendor -type l -lname '/*' -delete
+          git diff >vendor.patch
+          zip -yuqr src-and-vendor.zip vendor.patch third_party/bazel_vendor/
+
+      - name: Clean bazel and bazelisk cache
+        run: |
+          set -euo pipefail
+          sudo rm $HOME/.cache/bazel -rf
+          sudo rm $HOME/.cache/bazelisk -rf
+
+      - name: Run bazel test without network
+        run: |
+          set -euo pipefail
+          ws=$(mktemp -d)
+          src_and_vendor_zip=$(realpath src-and-vendor.zip)
+          cd "$ws"
+          unzip -q "$src_and_vendor_zip"
+          patch -p1 <vendor.patch
+          chmod -R a+rwX "$ws"
+
+          docker run --rm --network none \
+            -v "$ws:$ws" -w "$ws" \
+            quay.io/boleynsu/ci-runner \
+            bash -c '
+              set -euo pipefail
+              ./third_party/bazel_vendor/bazel_linux_x86_64+/bazel --noworkspace_rc --bazelrc=tools/vendor/vendor.bazelrc --bazelrc=.bazelrc test --config=vendor-ci-build-and-test //...
+              ./third_party/bazel_vendor/bazel_linux_x86_64+/bazel --noworkspace_rc --bazelrc=tools/vendor/vendor.bazelrc --bazelrc=.bazelrc test --config=vendor-ci-deploy //...
+            '
+
+      - name: Release
+        uses: softprops/action-gh-release@v3
+        with:
+          files: src-and-vendor.zip
