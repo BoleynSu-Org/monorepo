@@ -488,12 +488,12 @@ bazel_deps:
   module_version: 1.8.2
 - name: jq.bzl
   type: http_archive
-  version: v0.8.0
-  sha256: 69963aeaa6ca5f9c1a2810c6e5253c37828c515fb82f39526bccf36f01cd791c
-  strip_prefix: jq.bzl-0.8.0
-  url: https://github.com/bazel-contrib/jq.bzl/releases/download/v0.8.0/jq.bzl-v0.8.0.tar.gz
-  updated_on: '2026-11-28'
-  module_version: 0.8.0
+  version: v0.8.1
+  sha256: 4184ac67f1437c87ff72946bcc9cbb06768f8389857e01d73851a99f07d7f7f7
+  strip_prefix: jq.bzl-0.8.1
+  url: https://github.com/bazel-contrib/jq.bzl/releases/download/v0.8.1/jq.bzl-v0.8.1.tar.gz
+  updated_on: '2026-12-16'
+  module_version: 0.8.1
   override_updater:
   - type: deps_updater
     name: bazel_deps
@@ -706,8 +706,8 @@ container_deps:
   registry: index.docker.io
   repository: library/mariadb
   tag: 11.8.10
-  digest: sha256:f9c8e1499321d4fef75cd16828bfa6e64a108710ab50c27a27e27812f22afc24
-  updated_on: '2026-12-04'
+  digest: sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8
+  updated_on: '2026-12-16'
   platforms:
   - linux/amd64
   - linux/arm64/v8
@@ -719,8 +719,8 @@ container_deps:
   registry: index.docker.io
   repository: library/adminer
   tag: 6.3.2
-  digest: sha256:e015fdd6b4fbe785851f034c5fa1455faa44cfea66904580cc101a9a24b918e1
-  updated_on: '2026-12-11'
+  digest: sha256:95472ae7a11e3e6262103cd150911f59d94baa2b1b426732eb31c5336d11d905
+  updated_on: '2026-12-16'
   platforms:
   - linux/amd64
   - linux/arm/v7
