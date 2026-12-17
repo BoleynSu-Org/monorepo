@@ -689,16 +689,16 @@ maven_deps:
 
 container_deps:
 - name: io_quay_boleynsu_ci_runner
-  version: 45-20261215.211944
+  version: 45-20261216.203116
   version_regex: ([0-9.]*)-([0-9.]*)
   registry: quay.io
   repository: boleynsu/ci-runner
-  tag: 45-20261215.211944
+  tag: 45-20261216.203116
   digest: sha256:fe211a8358cc0afe5bc09be21bab4217fc20d10acc8bf1d2cafea9d17f554aad
-  updated_on: '2026-12-15'
+  updated_on: '2026-12-17'
   platforms:
   - linux/amd64
-  module_version: 45.20261215.211944
+  module_version: 45.20261216.203116
 - name: io_docker_index_library_mariadb
   version: 11.8.10
   version_regex: (11\.8\.[0-9]+)
@@ -743,40 +743,40 @@ container_deps:
   - linux/arm/v7
   module_version: 2.63.23
 - name: io_quay_boleynsu_oj_c99runner
-  version: 45-20261215.211944
+  version: 45-20261216.203116
   version_regex: ([0-9.]*)-([0-9.]*)
   registry: quay.io
   repository: boleynsu/oj-c99runner
-  tag: 45-20261215.211944
+  tag: 45-20261216.203116
   digest: sha256:4bbdf158a7ce611f67b2e70048aed636a517e06ce93dba73553a90e8e3319cca
-  updated_on: '2026-12-15'
+  updated_on: '2026-12-17'
   platforms:
   - linux/amd64
   - linux/arm64/v8
-  module_version: 45.20261215.211944
+  module_version: 45.20261216.203116
 - name: io_quay_boleynsu_rbe_fedora
-  version: 45-20261215.211944
+  version: 45-20261216.203116
   version_regex: ([0-9.]*)-([0-9.]*)
   registry: quay.io
   repository: boleynsu/rbe-fedora
-  tag: 45-20261215.211944
+  tag: 45-20261216.203116
   digest: sha256:10ba3aa99e1ea9cde636ad043b8fd3eda0c957dd1754e4d0191b5c1183aaed92
-  updated_on: '2026-12-15'
+  updated_on: '2026-12-17'
   platforms:
   - linux/amd64
-  module_version: 45.20261215.211944
+  module_version: 45.20261216.203116
 - name: io_quay_boleynsu_base
-  version: 45-20261215.211944
+  version: 45-20261216.203116
   version_regex: ([0-9.]*)-([0-9.]*)
   registry: quay.io
   repository: boleynsu/base
   digest: sha256:5da719a2b85eae8d06c56b590fc1e53b6be3eaa93d96af295c1213e3747947eb
-  tag: 45-20261215.211944
-  updated_on: '2026-12-15'
+  tag: 45-20261216.203116
+  updated_on: '2026-12-17'
   platforms:
   - linux/amd64
   - linux/arm64/v8
-  module_version: 45.20261215.211944
+  module_version: 45.20261216.203116
 
 toolchain_deps:
 - name: c
