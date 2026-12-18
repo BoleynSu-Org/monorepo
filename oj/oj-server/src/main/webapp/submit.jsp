@@ -57,15 +57,58 @@ html, body {
 <link rel="stylesheet" href="/static/my.css" />
 <script src="/webjars/bootstrap/<%=su.boleyn.oj.server.Versions.BOOTSTRAP_VERSION%>/js/bootstrap.bundle.min.js"></script>
 <script src="/static/my.js"></script>
-<script src="/static/editarea/edit_area_full.js"></script>
+<script src="/webjars/monaco-editor/<%=su.boleyn.oj.server.Versions.MONACO_EDITOR_VERSION%>/min/vs/loader.js"></script>
 <script>
-    editAreaLoader.init({
-        id : "source",
-        start_highlight : true,
-        allow_toggle : true,
-        word_wrap : true,
-        language : "en",
-        syntax : "c"
+    require.config({
+        paths: {
+            vs: '/webjars/monaco-editor/<%=su.boleyn.oj.server.Versions.MONACO_EDITOR_VERSION%>/min/vs'
+        }
+    });
+    require(['vs/editor/editor.main'], function () {
+        function init() {
+            var textarea = document.getElementById('source');
+            var container = document.getElementById('source-editor');
+            var checkbox = document.getElementById('source-editor-toggle-checkbox');
+            if (checkbox.checked) {
+                textarea.style.display = 'none';
+                container.style.display = '';
+            } else {
+                container.style.display = 'none';
+                textarea.style.display = '';
+            }
+            var editor = monaco.editor.create(container, {
+                value: textarea.value,
+                language: 'c',
+                wordWrap: 'on',
+                automaticLayout: true
+            });
+            editor.onDidChangeModelContent(function () {
+                textarea.value = editor.getValue();
+            });
+            checkbox.addEventListener('change', function () {
+                if (checkbox.checked) {
+                    editor.setValue(textarea.value);
+                    textarea.style.display = 'none';
+                    container.style.display = '';
+                    editor.layout();
+                } else {
+                    textarea.value = editor.getValue();
+                    container.style.display = 'none';
+                    textarea.style.display = '';
+                }
+            });
+            var form = document.getElementById('submit_form');
+            form.addEventListener('submit', function () {
+                if (checkbox.checked) {
+                    textarea.value = editor.getValue();
+                }
+            });
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
     });
 </script>
 </head>
@@ -112,7 +155,7 @@ html, body {
                                 }
                             %>
                             <h3>Submit</h3>
-                            <form method="post">
+                            <form method="post" id="submit_form">
                                 <div class="form-group">
                                     <label>Problem</label> <input class="form-control input-sm"
                                         type="text" name="problem" value="<%=pid%>"
@@ -120,8 +163,16 @@ html, body {
                                 </div>
                                 <div class="form-group">
                                     <label>Source</label>
+                                    <div class="editor-container" id="source-editor"
+                                        style="display: none;"></div>
                                     <textarea class="form-control" id="source" rows="18"
                                         name="source"></textarea>
+                                    <div class="form-check" id="source-editor-toggle">
+                                        <input class="form-check-input" type="checkbox"
+                                            id="source-editor-toggle-checkbox" checked>
+                                        <label class="form-check-label"
+                                            for="source-editor-toggle-checkbox">Toggle editor</label>
+                                    </div>
                                 </div>
                                 <button class="btn btn-primary" type="submit">Submit</button>
                             </form>

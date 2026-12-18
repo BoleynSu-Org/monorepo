@@ -39,26 +39,68 @@ html, body {
 <link rel="stylesheet" href="/static/my.css" />
 <script src="/webjars/bootstrap/<%=su.boleyn.oj.server.Versions.BOOTSTRAP_VERSION%>/js/bootstrap.bundle.min.js"></script>
 <script src="/static/my.js"></script>
-<script src="/static/editarea/edit_area_full.js"></script>
+<script src="/webjars/monaco-editor/<%=su.boleyn.oj.server.Versions.MONACO_EDITOR_VERSION%>/min/vs/loader.js"></script>
 <script>
-    editAreaLoader.init({
-        id : "source",
-        start_highlight : true,
-        allow_toggle : true,
-        word_wrap : true,
-        language : "en",
-        syntax : "c"
+    var sourceEditor = null;
+    require.config({
+        paths: {
+            vs: '/webjars/monaco-editor/<%=su.boleyn.oj.server.Versions.MONACO_EDITOR_VERSION%>/min/vs'
+        }
+    });
+    require(['vs/editor/editor.main'], function () {
+        function init() {
+            var textarea = document.getElementById('source');
+            var container = document.getElementById('source-editor');
+            var checkbox = document.getElementById('source-editor-toggle-checkbox');
+            if (checkbox.checked) {
+                textarea.style.display = 'none';
+                container.style.display = '';
+            } else {
+                container.style.display = 'none';
+                textarea.style.display = '';
+            }
+            sourceEditor = monaco.editor.create(container, {
+                value: textarea.value,
+                language: 'c',
+                wordWrap: 'on',
+                automaticLayout: true,
+                readOnly: textarea.disabled
+            });
+            sourceEditor.onDidChangeModelContent(function () {
+                textarea.value = sourceEditor.getValue();
+            });
+            checkbox.addEventListener('change', function () {
+                if (checkbox.checked) {
+                    sourceEditor.setValue(textarea.value);
+                    textarea.style.display = 'none';
+                    container.style.display = '';
+                    sourceEditor.layout();
+                } else {
+                    textarea.value = sourceEditor.getValue();
+                    container.style.display = 'none';
+                    textarea.style.display = '';
+                }
+            });
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
     });
     document.addEventListener('DOMContentLoaded', function () {
         var form = document.getElementById('custom_test_form');
         if (form) {
             form.addEventListener('submit', function (e) {
-                var source = editAreaLoader.getValue("source");
+                var source = document.getElementById('source').value;
                 var input = document.getElementById('input').value;
                 if (source == "" && input == "") {
                     return;
                 }
                 document.getElementById('source').disabled = true;
+                if (sourceEditor) {
+                    sourceEditor.updateOptions({ readOnly: true });
+                }
                 document.getElementById('input').disabled = true;
                 document.getElementById('run').disabled = true;
                 document.getElementById('output').value = "Running...";
@@ -81,6 +123,9 @@ html, body {
                     })
                     .finally(function () {
                         document.getElementById('source').disabled = false;
+                        if (sourceEditor) {
+                            sourceEditor.updateOptions({ readOnly: false });
+                        }
                         document.getElementById('input').disabled = false;
                         document.getElementById('run').disabled = false;
                     });
@@ -117,8 +162,16 @@ html, body {
                     <form id="custom_test_form">
                         <div class="form-group">
                             <label>Source</label>
+                            <div class="editor-container" id="source-editor"
+                                style="display: none;"></div>
                             <textarea class="form-control" id="source" rows="18"
                                 name="source" /></textarea>
+                            <div class="form-check" id="source-editor-toggle">
+                                <input class="form-check-input" type="checkbox"
+                                    id="source-editor-toggle-checkbox" checked>
+                                <label class="form-check-label"
+                                    for="source-editor-toggle-checkbox">Toggle editor</label>
+                            </div>
                         </div>
                         <button class="btn btn-primary" id="run" type="submit">Run</button>
                         <div class="form-group row">

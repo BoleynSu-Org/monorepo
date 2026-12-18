@@ -1,4 +1,0 @@
-module(
-    name = 'com_github_cdolivet_editarea',
-    version = '0.8.2',
-)

@@ -253,3 +253,11 @@ a:hover {
     text-decoration: underline !important;
 }
 
+/* Monaco editor container */
+.editor-container {
+    height: 400px;
+    border: 1px solid #ced4da;
+    border-radius: .375rem;
+    overflow: hidden;
+}
+

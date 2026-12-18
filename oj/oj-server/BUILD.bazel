@@ -1,34 +1,14 @@
 load("@bazel_deps//:deps.bzl", "DEPS")
 load("@bazel_skylib//rules:write_file.bzl", "write_file")
-load("@rules_java//java:defs.bzl", "java_binary", "java_import")
+load("@rules_java//java:defs.bzl", "java_binary")
 load("@rules_oci//oci:defs.bzl", "oci_image")
-load("@rules_pkg//pkg:mappings.bzl", "pkg_files", "strip_prefix")
 load("@rules_pkg//pkg:tar.bzl", "pkg_tar")
-load("@rules_pkg//pkg:zip.bzl", "pkg_zip")
 load("//tools/build/rules:genfile.bzl", "genfile")
 
 MAVEN_ARTIFACTS = {
     dep["name"]: dep["version"]
     for dep in DEPS["maven_deps"]
 }
-
-pkg_files(
-    name = "editarea_srcs",
-    srcs = ["@com_github_cdolivet_editarea//:editarea"],
-    prefix = "META-INF/resources/static/editarea",
-    strip_prefix = strip_prefix.from_root("/edit_area"),
-)
-
-pkg_zip(
-    name = "editarea_jar",
-    srcs = [":editarea_srcs"],
-    out = "editarea.jar",
-)
-
-java_import(
-    name = "editarea",
-    jars = [":editarea_jar"],
-)
 
 genfile(
     name = "favicon",
@@ -45,9 +25,11 @@ package su.boleyn.oj.server;
 
 public class Versions {{
     public static String BOOTSTRAP_VERSION = "{BOOTSTRAP_VERSION}";
+    public static String MONACO_EDITOR_VERSION = "{MONACO_EDITOR_VERSION}";
 }}
 """.format(
         BOOTSTRAP_VERSION = MAVEN_ARTIFACTS["org.webjars:bootstrap"],
+        MONACO_EDITOR_VERSION = MAVEN_ARTIFACTS["org.webjars.npm:monaco-editor"],
     )],
     visibility = ["//visibility:public"],
 )
@@ -93,9 +75,9 @@ java_binary(
     ],
     visibility = ["//visibility:public"],
     runtime_deps = [
-        ":editarea",
         "@io_grpc_grpc_java//netty",
         "@maven//:org_webjars_bootstrap",
+        "@maven//:org_webjars_npm_monaco_editor",
     ],
     deps = [
         "//oj/oj-core:lib",

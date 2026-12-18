@@ -203,6 +203,12 @@
 
     ["org.threeten:threeten-extra:1.11.0","af10f12e7a1afc93a1fae5c5c6977c19b13aa7df54353555ae0b9ca89fa19629",-2120607187],
 
+    ["org.webjars.npm:dompurify:3.4.15","a99706e1a7620608dedfb5027e878f03b3ed14203e39e69eefbb7f3658e344fc",1896573606],
+
+    ["org.webjars.npm:marked:14.0.0","f7d2ef0eacdf8004f18b51c149c030ab1e6253d9294f91cb0a3fd2ba21a33a43",2083731032],
+
+    ["org.webjars.npm:monaco-editor:0.57.0","04c70a59fc8da898e9174d4b93554d94350cfa60378e5689ba49e388ce31fa55",1690827270,{"requests":[{}]}],
+
     ["org.webjars:bootstrap:5.3.8","8d3dbf15d315cf9a32656cc17b5ec42e7c77479550e6a1afcd1ea0c18c7846df",761702253,{"requests":[{}]}],
 
     ["org.webjars:jquery:4.1.0","d093f3887382a9e95c411069c0e9ffa02cb1bd582f54dd758f8f7cafb270a4bd",-1739466106,{"requests":[{}]}],
@@ -543,6 +549,10 @@
       "net.bytebuddy:byte-buddy-agent",
       "org.objenesis:objenesis"
     ],
+    "org.webjars.npm:monaco-editor": [
+      "org.webjars.npm:dompurify",
+      "org.webjars.npm:marked"
+    ],
     "org.wildfly.client:wildfly-client-config": [
       "org.jboss.logging:jboss-logging"
     ],
@@ -657,6 +667,9 @@
       "org.objenesis:objenesis",
       "org.ow2.asm:asm",
       "org.threeten:threeten-extra",
+      "org.webjars.npm:dompurify",
+      "org.webjars.npm:marked",
+      "org.webjars.npm:monaco-editor",
       "org.webjars:bootstrap",
       "org.webjars:jquery",
       "org.wildfly.client:wildfly-client-config",

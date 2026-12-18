@@ -149,18 +149,6 @@ DEPS = {
             "module_version": "0.55.0",
         },
         {
-            "name": "com_github_cdolivet_editarea",
-            "type": "http_archive",
-            "url": "https://github.com/cdolivet/EditArea/archive/refs/tags/v0.8.2.tar.gz",
-            "sha256": "47b58cf925b76252156da52187329d2cfede4f0f6f83416dcd9f0753592cb1f0",
-            "strip_prefix": "EditArea-0.8.2",
-            "updated_on": "2022-07-24",
-            "expires_on": "2027-04-18",
-            "version": "v0.8.2",
-            "build_file": "@boleynsu_org//third_party/com_github_cdolivet_editarea:repo.BUILD.bazel",
-            "module_version": "0.8.2",
-        },
-        {
             "name": "toolchains_llvm",
             "type": "http_archive",
             "url": "https://github.com/bazel-contrib/toolchains_llvm/archive/refs/tags/v1.14.0.tar.gz",
@@ -910,6 +898,12 @@ DEPS = {
             "version": "5.3.8",
             "updated_on": "2026-06-13",
             "module_version": "5.3.8",
+        },
+        {
+            "name": "org.webjars.npm:monaco-editor",
+            "version": "0.57.0",
+            "updated_on": "2026-12-18",
+            "module_version": "0.57.0",
         },
         {
             "name": "io.undertow:undertow-core",
