@@ -82,7 +82,7 @@ bazel_deps:
   module_version: 1.9.2
 - name: rules_jvm_external
   type: http_archive
-  sha256: ac839a78d36d32e560fdc135b6a20afd315302401dada8cb450defda5b607962
+  sha256: 74441d0e86911378d8354b44634360df7ac6b2de434b171d1f9d19d78d78100e
   strip_prefix: rules_jvm_external-7.3
   url: https://github.com/bazelbuild/rules_jvm_external/archive/refs/tags/7.3.tar.gz
   updated_on: '2026-12-15'

@@ -1,5 +1,5 @@
 {
   "url": "https://github.com/bazelbuild/rules_jvm_external/archive/refs/tags/7.3.tar.gz",
-  "integrity": "sha256-rIOaeNNtMuVg/cE1tqIK/TFTAkAdrajLRQ3v2ltgeWI=",
+  "integrity": "sha256-dEQdDoaRE3jYNUtEY0Ng33rGst5DSxcdH50Z1414EA4=",
   "strip_prefix": "rules_jvm_external-7.3"
 }
