@@ -1,0 +1,5 @@
+{
+  "url": "https://github.com/bazel-contrib/bazel-lib/releases/download/v3.9.1/bazel-lib-v3.9.1.tar.gz",
+  "integrity": "sha256-FHTk3oWYgP1T3jeAXX2cko65sDYZVM4jhrEm6jrraDo=",
+  "strip_prefix": "bazel-lib-3.9.1"
+}

@@ -6,13 +6,13 @@ module(
 
 bazel_dep(
     name = 'bazel_lib',
-    version = '3.9.0',
+    version = '3.9.1',
     repo_name = 'aspect_bazel_lib',
 )
 
 bazel_dep(
     name = 'bazel_features',
-    version = '1.58.0',
+    version = '1.59.0',
 )
 
 bazel_dep(

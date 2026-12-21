@@ -1,12 +1,17 @@
 module(
     name = 'toolchains_llvm',
     bazel_compatibility = ['>=7.0.0'],
-    version = '1.14.0',
+    version = '1.15.0',
+)
+
+bazel_dep(
+    name = 'apple_support',
+    version = '2.14.0',
 )
 
 bazel_dep(
     name = 'bazel_features',
-    version = '1.58.0',
+    version = '1.59.0',
 )
 
 bazel_dep(
@@ -16,7 +21,7 @@ bazel_dep(
 
 bazel_dep(
     name = 'bazel_lib',
-    version = '3.9.0',
+    version = '3.9.1',
     repo_name = 'aspect_bazel_lib',
 )
 
@@ -33,6 +38,15 @@ bazel_dep(
 bazel_dep(
     name = 'mboworks_bzl',
     version = '0.8.0',
+)
+
+darwin_config_repository = use_repo_rule(
+    '//toolchain:darwin_config.bzl',
+    'darwin_config_repository',
+)
+
+darwin_config_repository(
+    name = 'llvm_darwin_config',
 )
 
 llvm_distributions = use_extension(

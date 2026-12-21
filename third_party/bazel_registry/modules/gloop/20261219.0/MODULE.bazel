@@ -1,7 +1,7 @@
 module(
     name = 'gloop',
     bazel_compatibility = ['>=8.0.0'],
-    version = '20261006.0',
+    version = '20261219.0',
 )
 
 bazel_dep(
@@ -11,7 +11,7 @@ bazel_dep(
 
 bazel_dep(
     name = 'protobuf',
-    version = '37.0',
+    version = '37.1',
 )
 
 bazel_dep(

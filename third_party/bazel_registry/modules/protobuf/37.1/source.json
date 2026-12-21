@@ -1,0 +1,5 @@
+{
+  "url": "https://github.com/protocolbuffers/protobuf/releases/download/v37.1/protobuf-37.1.bazel.tar.gz",
+  "integrity": "sha256-0uvQXT8kos0btrrKu/zjlmGguFBGXtuO7XbT6mEuGS4=",
+  "strip_prefix": "protobuf-37.1"
+}

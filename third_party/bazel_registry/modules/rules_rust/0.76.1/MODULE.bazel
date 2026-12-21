@@ -1,11 +1,11 @@
 module(
     name = 'rules_rust',
-    version = '0.75.0',
+    version = '0.76.1',
 )
 
 bazel_dep(
     name = 'bazel_features',
-    version = '1.58.0',
+    version = '1.59.0',
 )
 
 bazel_dep(
@@ -19,23 +19,23 @@ bazel_dep(
 )
 
 bazel_dep(
+    name = 'apple_support',
+    version = '2.14.0',
+)
+
+bazel_dep(
     name = 'rules_cc',
     version = '0.2.31',
 )
 
 bazel_dep(
-    name = 'rules_license',
-    version = '1.0.0',
+    name = 'package_metadata',
+    version = '0.0.10',
 )
 
 bazel_dep(
     name = 'rules_shell',
     version = '0.10.0',
-)
-
-bazel_dep(
-    name = 'apple_support',
-    version = '2.14.0',
 )
 
 i = use_extension(
@@ -50,6 +50,7 @@ use_repo(
     'rrra__camino-1.2.2',
     'rrra__clap-4.6.0',
     'rrra__env_logger-0.11.10',
+    'rrra__fs4-1.1.1',
     'rrra__itertools-0.14.0',
     'rrra__jsonc-parser-0.26.2',
     'rrra__log-0.4.29',
@@ -84,7 +85,19 @@ rust.toolchain(
 
 use_repo(
     rust,
+    'rules_rust_versions',
+    'rust_freebsd_x86_64__stable__cargo',
+    'rust_linux_aarch64__stable__cargo',
+    'rust_linux_loongarch64__stable__cargo',
+    'rust_linux_powerpc64le__stable__cargo',
+    'rust_linux_riscv64__stable__cargo',
+    'rust_linux_s390x__stable__cargo',
+    'rust_linux_x86_64__stable__cargo',
+    'rust_macos_aarch64__stable__cargo',
+    'rust_macos_x86_64__stable__cargo',
     'rust_toolchains',
+    'rust_windows_aarch64__stable__cargo',
+    'rust_windows_x86_64__stable__cargo',
 )
 
 register_toolchains(
@@ -117,38 +130,51 @@ use_repo(
     'cargo_bazel.buildifier-linux-amd64',
     'cargo_bazel.buildifier-linux-arm64',
     'cargo_bazel.buildifier-windows-amd64.exe',
+    'cargo_bazel_aarch64-apple-darwin',
+    'cargo_bazel_aarch64-pc-windows-msvc',
+    'cargo_bazel_aarch64-unknown-linux-gnu',
+    'cargo_bazel_aarch64-unknown-linux-musl',
+    'cargo_bazel_s390x-unknown-linux-gnu',
+    'cargo_bazel_x86_64-apple-darwin',
+    'cargo_bazel_x86_64-pc-windows-gnu',
+    'cargo_bazel_x86_64-pc-windows-msvc',
+    'cargo_bazel_x86_64-unknown-linux-gnu',
+    'cargo_bazel_x86_64-unknown-linux-musl',
     'cui',
-    'cui__anyhow-1.0.98',
-    'cui__camino-1.1.9',
+    'cui__anyhow-1.0.104',
+    'cui__camino-1.2.6',
+    'cui__cargo-ext-resolver-0.101.0',
     'cui__cargo-lock-11.1.0',
-    'cui__cargo-platform-0.1.9',
-    'cui__cargo_metadata-0.19.2',
+    'cui__cargo-platform-0.3.3',
+    'cui__cargo-util-schemas-0.15.0',
+    'cui__cargo_metadata-0.23.1',
     'cui__cargo_toml-0.22.3',
     'cui__cfg-expr-0.18.0',
     'cui__clap-4.5.37',
-    'cui__crates-index-3.7.0',
+    'cui__crates-index-4.0.2',
     'cui__glob-0.3.2',
     'cui__hex-0.4.3',
     'cui__indoc-2.0.6',
     'cui__itertools-0.14.0',
     'cui__maplit-1.0.2',
     'cui__normpath-1.3.0',
-    'cui__once_cell-1.21.3',
+    'cui__once_cell-1.21.4',
     'cui__pathdiff-0.2.3',
     'cui__regex-1.11.1',
-    'cui__semver-1.0.26',
+    'cui__rustc-cfgs-0.1.0',
+    'cui__semver-1.0.28',
     'cui__serde-1.0.229',
-    'cui__serde_json-1.0.140',
+    'cui__serde_json-1.0.154',
     'cui__serde_starlark-0.1.17',
     'cui__sha2-0.10.8',
     'cui__spdx-0.10.8',
-    'cui__tempfile-3.19.1',
+    'cui__tempfile-3.27.0',
     'cui__tera-1.20.0',
     'cui__textwrap-0.16.2',
     'cui__toml-0.9.5',
-    'cui__tracing-0.1.41',
-    'cui__tracing-subscriber-0.3.19',
-    'cui__url-2.5.4',
+    'cui__tracing-0.1.44',
+    'cui__tracing-subscriber-0.3.24',
+    'cui__url-2.5.9',
     'cui__walkdir-2.5.0',
 )
 

@@ -1,0 +1,5 @@
+{
+  "url": "https://github.com/bazel-contrib/toolchains_llvm/archive/refs/tags/v1.15.0.tar.gz",
+  "integrity": "sha256-hyoG5hoGe1eP3NC9naFn41Hd7C2Mvmj3FKG0FBUcRrU=",
+  "strip_prefix": "toolchains_llvm-1.15.0"
+}
