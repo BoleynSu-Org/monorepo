@@ -413,11 +413,11 @@ bazel_deps:
   module_version: '20261219.0'
 - name: rules_rust
   type: http_archive
-  version: 0.76.1
-  sha256: 3ffe49584af507567d8da0599378c9c62ccbfc27ab7e94e48119f0773c5271b8
-  url: https://github.com/bazelbuild/rules_rust/releases/download/0.76.1/rules_rust-0.76.1.tar.gz
+  version: 0.76.2
+  sha256: da1442dae29526a8201632c361777ceaba09e680a42c69148f47d61c092a01b4
+  url: https://github.com/bazelbuild/rules_rust/releases/download/0.76.2/rules_rust-0.76.2.tar.gz
   updated_on: '2026-12-21'
-  module_version: 0.76.1
+  module_version: 0.76.2
   override_updater:
   - type: deps_updater
     name: bazel_deps
@@ -683,16 +683,16 @@ maven_deps:
 
 container_deps:
 - name: io_quay_boleynsu_ci_runner
-  version: 45-20261216.203116
+  version: 45-20261221.220130
   version_regex: ([0-9.]*)-([0-9.]*)
   registry: quay.io
   repository: boleynsu/ci-runner
-  tag: 45-20261216.203116
-  digest: sha256:fe211a8358cc0afe5bc09be21bab4217fc20d10acc8bf1d2cafea9d17f554aad
-  updated_on: '2026-12-17'
+  tag: 45-20261221.220130
+  digest: sha256:d1bb52b2cf452b40a63a03f429e484ae40f1967cc3c9b1a3d87a4488b7a61632
+  updated_on: '2026-12-21'
   platforms:
   - linux/amd64
-  module_version: 45.20261216.203116
+  module_version: 45.20261221.220130
 - name: io_docker_index_library_mariadb
   version: 11.8.10
   version_regex: (11\.8\.[0-9]+)

@@ -77,7 +77,7 @@ bazel_dep(
 
 bazel_dep(
     name = 'rules_rust',
-    version = '0.76.1',
+    version = '0.76.2',
 )
 
 bazel_dep(
