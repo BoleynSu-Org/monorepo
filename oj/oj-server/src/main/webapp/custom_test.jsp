@@ -41,98 +41,64 @@ html, body {
 <script src="/static/my.js"></script>
 <script src="/webjars/monaco-editor/<%=su.boleyn.oj.server.Versions.MONACO_EDITOR_VERSION%>/min/vs/loader.js"></script>
 <script>
-    var sourceEditor = null;
-    require.config({
-        paths: {
-            vs: '/webjars/monaco-editor/<%=su.boleyn.oj.server.Versions.MONACO_EDITOR_VERSION%>/min/vs'
-        }
-    });
-    require(['vs/editor/editor.main'], function () {
-        function init() {
-            var textarea = document.getElementById('source');
-            var container = document.getElementById('source-editor');
-            var checkbox = document.getElementById('source-editor-toggle-checkbox');
-            if (checkbox.checked) {
-                textarea.style.display = 'none';
-                container.style.display = '';
-            } else {
-                container.style.display = 'none';
-                textarea.style.display = '';
+    (function () {
+        var sourceEditor = null;
+        initSourceEditor({
+            vsPath: '/webjars/monaco-editor/<%=su.boleyn.oj.server.Versions.MONACO_EDITOR_VERSION%>/min/vs',
+            onReady: function (editor) {
+                sourceEditor = editor;
             }
-            sourceEditor = monaco.editor.create(container, {
-                value: textarea.value,
-                language: 'c',
-                wordWrap: 'on',
-                automaticLayout: true,
-                readOnly: textarea.disabled
-            });
-            sourceEditor.onDidChangeModelContent(function () {
-                textarea.value = sourceEditor.getValue();
-            });
-            checkbox.addEventListener('change', function () {
-                if (checkbox.checked) {
-                    sourceEditor.setValue(textarea.value);
-                    textarea.style.display = 'none';
-                    container.style.display = '';
-                    sourceEditor.layout();
-                } else {
-                    textarea.value = sourceEditor.getValue();
-                    container.style.display = 'none';
-                    textarea.style.display = '';
-                }
-            });
-        }
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', init);
-        } else {
-            init();
-        }
-    });
-    document.addEventListener('DOMContentLoaded', function () {
-        var form = document.getElementById('custom_test_form');
-        if (form) {
-            form.addEventListener('submit', function (e) {
-                var source = document.getElementById('source').value;
-                var input = document.getElementById('input').value;
-                if (source == "" && input == "") {
-                    return;
-                }
-                document.getElementById('source').disabled = true;
-                if (sourceEditor) {
-                    sourceEditor.updateOptions({ readOnly: true });
-                }
-                document.getElementById('input').disabled = true;
-                document.getElementById('run').disabled = true;
-                document.getElementById('output').value = "Running...";
-                fetch('/custom_test', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                    body: new URLSearchParams({ source: source, input: input })
-                })
-                    .then(response => {
-                        if (!response.ok) {
-                            throw new Error("Status: " + response.status);
-                        }
-                        return response.text();
+        });
+        document.addEventListener('DOMContentLoaded', function () {
+            var form = document.getElementById('custom_test_form');
+            if (form) {
+                form.addEventListener('submit', function (e) {
+                    var checkbox = document.getElementById('source-editor-toggle-checkbox');
+                    if (sourceEditor && checkbox && checkbox.checked) {
+                        document.getElementById('source').value = sourceEditor.getValue();
+                    }
+                    var source = document.getElementById('source').value;
+                    var input = document.getElementById('input').value;
+                    if (source == "" && input == "") {
+                        return;
+                    }
+                    document.getElementById('source').disabled = true;
+                    if (sourceEditor) {
+                        sourceEditor.updateOptions({ readOnly: true });
+                    }
+                    document.getElementById('input').disabled = true;
+                    document.getElementById('run').disabled = true;
+                    document.getElementById('output').value = "Running...";
+                    fetch('/custom_test', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                        body: new URLSearchParams({ source: source, input: input })
                     })
-                    .then(data => {
-                        document.getElementById('output').value = data;
-                    })
-                    .catch(function () {
-                        document.getElementById('output').value = "An error occurred!";
-                    })
-                    .finally(function () {
-                        document.getElementById('source').disabled = false;
-                        if (sourceEditor) {
-                            sourceEditor.updateOptions({ readOnly: false });
-                        }
-                        document.getElementById('input').disabled = false;
-                        document.getElementById('run').disabled = false;
-                    });
-                e.preventDefault();
-            });
-        }
-    });
+                        .then(response => {
+                            if (!response.ok) {
+                                throw new Error("Status: " + response.status);
+                            }
+                            return response.text();
+                        })
+                        .then(data => {
+                            document.getElementById('output').value = data;
+                        })
+                        .catch(function () {
+                            document.getElementById('output').value = "An error occurred!";
+                        })
+                        .finally(function () {
+                            document.getElementById('source').disabled = false;
+                            if (sourceEditor) {
+                                sourceEditor.updateOptions({ readOnly: false });
+                            }
+                            document.getElementById('input').disabled = false;
+                            document.getElementById('run').disabled = false;
+                        });
+                    e.preventDefault();
+                });
+            }
+        });
+    })();
 </script>
 </head>
 <body>
@@ -166,7 +132,8 @@ html, body {
                                 style="display: none;"></div>
                             <textarea class="form-control" id="source" rows="18"
                                 name="source" /></textarea>
-                            <div class="form-check" id="source-editor-toggle">
+                            <div class="form-check" id="source-editor-toggle"
+                                style="display: none;">
                                 <input class="form-check-input" type="checkbox"
                                     id="source-editor-toggle-checkbox" checked>
                                 <label class="form-check-label"

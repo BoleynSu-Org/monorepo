@@ -59,56 +59,9 @@ html, body {
 <script src="/static/my.js"></script>
 <script src="/webjars/monaco-editor/<%=su.boleyn.oj.server.Versions.MONACO_EDITOR_VERSION%>/min/vs/loader.js"></script>
 <script>
-    require.config({
-        paths: {
-            vs: '/webjars/monaco-editor/<%=su.boleyn.oj.server.Versions.MONACO_EDITOR_VERSION%>/min/vs'
-        }
-    });
-    require(['vs/editor/editor.main'], function () {
-        function init() {
-            var textarea = document.getElementById('source');
-            var container = document.getElementById('source-editor');
-            var checkbox = document.getElementById('source-editor-toggle-checkbox');
-            if (checkbox.checked) {
-                textarea.style.display = 'none';
-                container.style.display = '';
-            } else {
-                container.style.display = 'none';
-                textarea.style.display = '';
-            }
-            var editor = monaco.editor.create(container, {
-                value: textarea.value,
-                language: 'c',
-                wordWrap: 'on',
-                automaticLayout: true
-            });
-            editor.onDidChangeModelContent(function () {
-                textarea.value = editor.getValue();
-            });
-            checkbox.addEventListener('change', function () {
-                if (checkbox.checked) {
-                    editor.setValue(textarea.value);
-                    textarea.style.display = 'none';
-                    container.style.display = '';
-                    editor.layout();
-                } else {
-                    textarea.value = editor.getValue();
-                    container.style.display = 'none';
-                    textarea.style.display = '';
-                }
-            });
-            var form = document.getElementById('submit_form');
-            form.addEventListener('submit', function () {
-                if (checkbox.checked) {
-                    textarea.value = editor.getValue();
-                }
-            });
-        }
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', init);
-        } else {
-            init();
-        }
+    initSourceEditor({
+        vsPath: '/webjars/monaco-editor/<%=su.boleyn.oj.server.Versions.MONACO_EDITOR_VERSION%>/min/vs',
+        formId: 'submit_form'
     });
 </script>
 </head>
@@ -167,7 +120,8 @@ html, body {
                                         style="display: none;"></div>
                                     <textarea class="form-control" id="source" rows="18"
                                         name="source"></textarea>
-                                    <div class="form-check" id="source-editor-toggle">
+                                    <div class="form-check" id="source-editor-toggle"
+                                        style="display: none;">
                                         <input class="form-check-input" type="checkbox"
                                             id="source-editor-toggle-checkbox" checked>
                                         <label class="form-check-label"

@@ -152,3 +152,98 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 });
+
+function initSourceEditor(options) {
+    if (typeof require !== 'function' || typeof require.config !== 'function') {
+        return;
+    }
+    options = options || {};
+    require.config({
+        paths: {
+            vs: options.vsPath
+        }
+    });
+    require(['vs/editor/editor.main'], function () {
+        function init() {
+            var textarea = document.getElementById(options.textareaId || 'source');
+            var container = document.getElementById(options.containerId || 'source-editor');
+            var toggle = document.getElementById(options.toggleId || 'source-editor-toggle');
+            var checkbox = document.getElementById(options.checkboxId || 'source-editor-toggle-checkbox');
+            if (!textarea || !container || !checkbox) {
+                return;
+            }
+            var hadFocus = document.activeElement === textarea;
+            var selectionEnd = hadFocus ? textarea.selectionEnd : null;
+            if (checkbox.checked) {
+                textarea.style.display = 'none';
+                container.style.display = '';
+            } else {
+                container.style.display = 'none';
+                textarea.style.display = '';
+            }
+            var editor;
+            try {
+                editor = monaco.editor.create(container, {
+                    value: textarea.value,
+                    language: options.language || 'c',
+                    wordWrap: 'on',
+                    automaticLayout: true,
+                    fixedOverflowWidgets: true,
+                    readOnly: textarea.disabled
+                });
+            } catch (err) {
+                container.style.display = 'none';
+                textarea.style.display = '';
+                console.error('Failed to initialize Monaco Editor:', err);
+                return;
+            }
+            editor.onDidChangeModelContent(function () {
+                textarea.value = editor.getValue();
+            });
+            checkbox.addEventListener('change', function () {
+                if (checkbox.checked) {
+                    if (editor.getValue() !== textarea.value) {
+                        editor.setValue(textarea.value);
+                    }
+                    textarea.style.display = 'none';
+                    container.style.display = '';
+                    editor.layout();
+                } else {
+                    textarea.value = editor.getValue();
+                    container.style.display = 'none';
+                    textarea.style.display = '';
+                }
+            });
+            if (options.formId) {
+                var form = document.getElementById(options.formId);
+                if (form) {
+                    form.addEventListener('submit', function () {
+                        if (checkbox.checked) {
+                            textarea.value = editor.getValue();
+                        }
+                    });
+                }
+            }
+            if (toggle) {
+                toggle.style.display = '';
+            }
+            if (hadFocus && checkbox.checked) {
+                var model = editor.getModel();
+                if (model && typeof selectionEnd === 'number') {
+                    editor.setPosition(model.getPositionAt(selectionEnd));
+                }
+                editor.focus();
+            }
+            if (typeof options.onReady === 'function') {
+                options.onReady(editor);
+            }
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    }, function (err) {
+        console.error('Failed to load Monaco Editor:', err);
+    });
+}

@@ -258,6 +258,9 @@ a:hover {
     height: 400px;
     border: 1px solid #ced4da;
     border-radius: .375rem;
-    overflow: hidden;
 }
 
+.editor-container .monaco-editor,
+.editor-container .overflow-guard {
+    border-radius: .375rem;
+}
