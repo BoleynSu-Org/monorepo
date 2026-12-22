@@ -197,12 +197,12 @@ bazel_deps:
   module_version: 44.20261222.43955.20261222.112407
 - name: clang_linux_x86_64
   type: http_archive
-  version: 23.1.8-44-20261215.160246-20261215.211944
+  version: 23.1.8-44-20261222.125905-20261222.182040
   version_regex: ([0-9.]*)-([0-9.]*)-([0-9.]*)-([0-9.]*)
-  sha256: b633942d29ca5e49b2d04eb7191a9ab9686d9774c7f89e96a260ae472cc61607
-  url: https://public-artifacts.storage.boleyn.su/prebuilt/clang/23.1.8-44-20261215.160246-20261215.211944/clang_linux_x86_64.tar.gz
-  updated_on: '2026-12-15'
-  module_version: 23.1.8.44.20261215.160246.20261215.211944
+  sha256: 8681792a54c7d06bd266257eae74ae744cdf204b77561e474c807b036a13ca68
+  url: https://public-artifacts.storage.boleyn.su/prebuilt/clang/23.1.8-44-20261222.125905-20261222.182040/clang_linux_x86_64.tar.gz
+  updated_on: '2026-12-22'
+  module_version: 23.1.8.44.20261222.125905.20261222.182040
 - name: bazel_features
   type: http_archive
   version: v1.59.0
