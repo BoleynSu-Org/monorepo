@@ -183,18 +183,18 @@ bazel_deps:
   module_version: 1.38.0
 - name: sysroot_linux_x86_64
   type: http_archive
-  version: 44-20261215.062201-20261215.084110
+  version: 44-20261222.043955-20261222.112407
   version_regex: ([0-9.]*)-([0-9.]*)-([0-9.]*)
-  sha256: a5a298b3ff6fbc72e051d6cc8908b1aec366e5a5330fda59733286038d5625bb
-  url: https://public-artifacts.storage.boleyn.su/prebuilt/sysroot/44-20261215.062201-20261215.084110/sysroot_linux_x86_64.tar.gz
-  updated_on: '2026-12-15'
+  sha256: 7e54db487eaa4cba30eaf58bc39861963d7b1ca438fdb53e0bb95ffa7ea71031
+  url: https://public-artifacts.storage.boleyn.su/prebuilt/sysroot/44-20261222.043955-20261222.112407/sysroot_linux_x86_64.tar.gz
+  updated_on: '2026-12-22'
   build_file_content: |
     filegroup(
         name = "sysroot",
         srcs = glob(["**"], exclude = ["etc/shadow", "etc/gshadow"]),
         visibility = ["//visibility:public"],
     )
-  module_version: 44.20261215.62201.20261215.84110
+  module_version: 44.20261222.43955.20261222.112407
 - name: clang_linux_x86_64
   type: http_archive
   version: 23.1.8-44-20261215.160246-20261215.211944
