@@ -934,9 +934,9 @@ DEPS = {
         },
         {
             "name": "com.googlecode.owasp-java-html-sanitizer:owasp-java-html-sanitizer",
-            "version": "20261223.1",
-            "updated_on": "2026-12-23",
-            "module_version": "20261223.1",
+            "version": "20261226.1",
+            "updated_on": "2026-12-26",
+            "module_version": "20261226.1",
         },
         {
             "name": "org.apache.commons:commons-text",
