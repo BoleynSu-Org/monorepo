@@ -41,7 +41,7 @@
 
     ["com.google.truth:truth:1.4.5","a6409e90fdd6b31f239b0c02065c43b53e1b09c72f2e08c3a86d04fe5910cf4b",-276718626,{"requests":[{}]}],
 
-    ["com.googlecode.owasp-java-html-sanitizer:owasp-java-html-sanitizer:20261227.1","d9364f783caa48da1dead5b123d55f2912d5c8fb2fe4a728c5cfd6452923f9b4",-1848831346,{"requests":[{}]}],
+    ["com.googlecode.owasp-java-html-sanitizer:owasp-java-html-sanitizer:20261228.1","51d289d70e903a85558333b03c5b245514d35bc52aeabd182e22fd3c02cdc125",-1564984092,{"requests":[{}]}],
 
     ["com.squareup.okhttp:okhttp:2.7.5","88ac9fd1bb51f82bcc664cc1eb9c225c90dc4389d660231b4cc737bebfe7d0aa",-106338432,{"requests":[{}]}],
 
