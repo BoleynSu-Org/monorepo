@@ -1,0 +1,5 @@
+{
+  "url": "https://github.com/bazelbuild/rules_pkg/archive/refs/tags/1.4.0.tar.gz",
+  "integrity": "sha256-mPKPvmurCvSCAef16j9YSFihBbDZ9/dLLHyxkpfZzQc=",
+  "strip_prefix": "rules_pkg-1.4.0"
+}

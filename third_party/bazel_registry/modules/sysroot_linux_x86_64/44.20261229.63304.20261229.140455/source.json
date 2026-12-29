@@ -1,0 +1,7 @@
+{
+  "url": "https://public-artifacts.storage.boleyn.su/prebuilt/sysroot/44-20261229.063304-20261229.140455/sysroot_linux_x86_64.tar.gz",
+  "integrity": "sha256-xeisC+z/6emvcwiR8z5jB9ikCnh0qbN/11zj5laxQyo=",
+  "overlay": {
+    "BUILD.bazel": "sha256-lXFO3iHqwBZgG/ofRiUwsdl/ncGOHn7CEyTje9RuMJQ="
+  }
+}
