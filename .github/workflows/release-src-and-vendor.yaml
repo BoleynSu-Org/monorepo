@@ -46,7 +46,7 @@ jobs:
 
           docker run --rm --network none \
             -v "$ws:$ws" -w "$ws" \
-            quay.io/boleynsu/rbe-fedora@sha256:fc325c3338d38e419e6a29479018f3364f0730ab3ee9a4687a06183f81c91bda \
+            quay.io/boleynsu/rbe-fedora@sha256:9a68757679baadfa237309d1b88e51746a322c51691a28dce63e2a37227da09d \
             bash -c '
               set -euo pipefail
               ./third_party/bazel_vendor/bazel_linux_x86_64+/bazel --noworkspace_rc --bazelrc=tools/vendor/vendor.bazelrc --bazelrc=.bazelrc test --config=vendor-ci-build-and-test //...
