@@ -948,15 +948,15 @@ DEPS = {
     "container_deps": [
         {
             "name": "io_quay_boleynsu_ci_runner",
-            "version": "45-20261229.063304",
+            "version": "45-20261229.204956",
             "version_regex": "([0-9.]*)-([0-9.]*)",
             "registry": "quay.io",
             "repository": "boleynsu/ci-runner",
-            "tag": "45-20261229.063304",
-            "digest": "sha256:962f33fbbc009464480a0c965fe138e8abf2af1d282509e250f835873c666354",
+            "tag": "45-20261229.204956",
+            "digest": "sha256:f761cd87df7ab7a84f2835991b7900906d42dd1e47892841d48c789d74bb1d43",
             "updated_on": "2026-12-29",
             "platforms": ["linux/amd64"],
-            "module_version": "45.20261229.63304",
+            "module_version": "45.20261229.204956",
         },
         {
             "name": "io_docker_index_library_mariadb",
