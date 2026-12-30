@@ -116,12 +116,12 @@ bazel_deps:
   module_version: 0.55.0
 - name: toolchains_llvm
   type: http_archive
-  url: https://github.com/bazel-contrib/toolchains_llvm/archive/refs/tags/v1.15.0.tar.gz
-  sha256: 872a06e61a067b578fdcd0bd9da167e351ddec2d8cbe68f714a1b414151c46b5
-  strip_prefix: toolchains_llvm-1.15.0
-  updated_on: '2026-12-21'
-  version: v1.15.0
-  module_version: 1.15.0
+  url: https://github.com/bazel-contrib/toolchains_llvm/archive/refs/tags/v1.15.1.tar.gz
+  sha256: 7f0f68b85b713f1683213e0e9beb3d063bec94690bb0de623eb195e579cbdce2
+  strip_prefix: toolchains_llvm-1.15.1
+  updated_on: '2026-12-30'
+  version: v1.15.1
+  module_version: 1.15.1
 - name: bazel_linux_x86_64
   type: http_archive
   version: 9.4.0

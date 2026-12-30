@@ -182,7 +182,7 @@
     "@@toolchains_llvm+//toolchain/extensions:distributions.bzl%llvm_distributions": {
       "general": {
         "bzlTransitiveDigest": "hKCQs9tR0h5xbU65ZAijWuurOBM6gq2JTJQb5ijBsPo=",
-        "usagesDigest": "wt3GEr7oYaOf62GnnXoTyLQRTBuSTFxj7917PdfYwiw=",
+        "usagesDigest": "4+2kzkAX5aTSfx/nmMsx4VaBeu9B8efRP33qwbmK8gI=",
         "recordedInputs": [],
         "generatedRepoSpecs": {
           "llvm_distributions_data": {

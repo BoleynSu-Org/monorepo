@@ -1,7 +1,7 @@
 module(
     name = 'toolchains_llvm',
     bazel_compatibility = ['>=7.0.0'],
-    version = '1.15.0',
+    version = '1.15.1',
 )
 
 bazel_dep(
