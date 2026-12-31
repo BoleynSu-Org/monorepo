@@ -413,11 +413,11 @@ bazel_deps:
   module_version: '20261219.0'
 - name: rules_rust
   type: http_archive
-  version: 0.76.2
-  sha256: da1442dae29526a8201632c361777ceaba09e680a42c69148f47d61c092a01b4
-  url: https://github.com/bazelbuild/rules_rust/releases/download/0.76.2/rules_rust-0.76.2.tar.gz
-  updated_on: '2026-12-21'
-  module_version: 0.76.2
+  version: 0.76.3
+  sha256: 8e679c50203596f9c1efa32b41d6d1b6e7187db71869cea12b8bbbac7a6d613e
+  url: https://github.com/bazelbuild/rules_rust/releases/download/0.76.3/rules_rust-0.76.3.tar.gz
+  updated_on: '2026-12-31'
+  module_version: 0.76.3
   override_updater:
   - type: deps_updater
     name: bazel_deps
