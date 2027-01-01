@@ -683,12 +683,12 @@ DEPS = {
         {
             "name": "tar.bzl",
             "type": "http_archive",
-            "version": "v0.10.10",
-            "sha256": "db6ee1e839134f3db4df6f4c0b35b3141c7335df3b797b6e78559083fcc2f1c2",
-            "strip_prefix": "tar.bzl-0.10.10",
-            "url": "https://github.com/bazel-contrib/tar.bzl/releases/download/v0.10.10/tar.bzl-v0.10.10.tar.gz",
-            "updated_on": "2026-12-04",
-            "module_version": "0.10.10",
+            "version": "v0.10.11",
+            "sha256": "2e4248b458ac0b9d7077efdcf2d4303e14e1baf540e4a722c9f9ba0f7d3ac50e",
+            "strip_prefix": "tar.bzl-0.10.11",
+            "url": "https://github.com/bazel-contrib/tar.bzl/releases/download/v0.10.11/tar.bzl-v0.10.11.tar.gz",
+            "updated_on": "2027-01-01",
+            "module_version": "0.10.11",
             "override_updater": [
                 {
                     "type": "deps_updater",
